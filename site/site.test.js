@@ -14,11 +14,26 @@ const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).ver
 const attr = (html, re) => (html.match(re) || [])[1];
 const title = (html) => attr(html, /<title>([^<]*)<\/title>/);
 const description = (html) => attr(html, /<meta name="description" content="([^"]*)"/);
-const text = (html) =>
-  html
-    .replace(/<script[\s\S]*?<\/script>/g, " ")
-    .replace(/<style[\s\S]*?<\/style>/g, " ")
-    .replace(/<[^>]+>/g, " ");
+// The words a reader sees: tags dropped, and script and style blocks with
+// their contents.
+function text(html) {
+  const lower = html.toLowerCase();
+  let out = "";
+  let i = 0;
+  while (i < html.length) {
+    if (html[i] !== "<") {
+      out += html[i++];
+      continue;
+    }
+    const block = ["script", "style"].find((tag) => lower.startsWith(`<${tag}`, i));
+    const from = block ? lower.indexOf(`</${block}`, i) : i;
+    const close = from === -1 ? -1 : html.indexOf(">", from);
+    if (close === -1) break;
+    out += " ";
+    i = close + 1;
+  }
+  return out;
+}
 
 // "fountain-screenplay-editor/index.html" -> "fountain-screenplay-editor/"
 const urlPath = (file) => file.replace(/index\.html$/, "");

@@ -2,6 +2,8 @@
 // r (path back to the site root), shot (a screenshot), pair (markdown source
 // next to what it becomes) and release (the installer download folder).
 
+import { esc } from "./layout.mjs";
+
 const THEMES = [
   ["github", "GitHub", "The default. Sans-serif on white, as on a README."],
   ["dark", "Dark", "White serif text on black for late sessions."],
@@ -26,8 +28,10 @@ const closing = (ctx, line) => `<section class="closing">
 ${downloadButtons(ctx)}
 </section>`;
 
+// Questions and answers are plain text: the same strings go into the page
+// and into the structured data.
 const faqList = (faq) =>
-  `<dl class="faq">${faq.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>`;
+  `<dl class="faq">${faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl>`;
 
 const HOME_FAQ = [
   [

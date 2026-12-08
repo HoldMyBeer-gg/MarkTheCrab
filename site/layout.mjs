@@ -64,7 +64,7 @@ function faqPage(faq) {
     mainEntity: faq.map(([question, answer]) => ({
       "@type": "Question",
       name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer.replace(/<[^>]+>/g, "") },
+      acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   };
 }
