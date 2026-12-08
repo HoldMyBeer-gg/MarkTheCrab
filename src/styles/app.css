@@ -672,7 +672,8 @@ html, body {
   #toolbar,
   #statusbar,
   #editor-pane,
-  #resizer {
+  #resizer,
+  .demo-banner {
     display: none !important;
   }
   .main {
@@ -695,8 +696,16 @@ html, body {
     background: #fff !important;
     color: #000 !important;
   }
+  /* A screenplay prints on white whatever the theme, and its page margins
+     (styles/fountain.css) are the only space around the text. */
+  #preview-pane[data-format="fountain"],
+  #preview-pane[data-format="fountain"] #preview {
+    background: #fff !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
 }
-/* Mascot layer — append to styles/app.css */
+/* Mascot layer: append to styles/app.css */
 
 /* Empty-editor overlay */
 .editor-pane { position: relative; }
@@ -784,7 +793,7 @@ html, body {
   padding: 1px 6px;
 }
 
-/* Settings dialog — sections, rows, toggles. */
+/* Settings dialog: sections, rows, toggles. */
 .settings-dialog {
   width: 480px;
   max-width: 90vw;
@@ -855,7 +864,7 @@ html, body {
 }
 .settings-btn-link:hover { background: var(--bg-tertiary); }
 
-/* Toggle switch — Mark-orange when on, neutral when off. */
+/* Toggle switch: Mark-orange when on, neutral when off. */
 .toggle {
   width: 36px;
   height: 20px;
@@ -934,7 +943,7 @@ html, body {
   background: var(--accent-color);
   color: #fff;
 }
-/* The label is "<glyph><em-space>:code:" — nudge the glyph up a touch so the
+/* The label is "<glyph><em-space>:code:". Nudge the glyph up a touch so the
    emoji and the shortcode text sit on the same baseline. */
 .cm-tooltip-autocomplete .cm-completionLabel {
   font-size: 15px;

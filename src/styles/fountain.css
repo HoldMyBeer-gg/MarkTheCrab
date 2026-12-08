@@ -1,0 +1,211 @@
+/* Screenplay layout for Fountain documents.
+ *
+ * Sizes follow the US screenplay page: 12pt Courier at ten characters to
+ * the inch and six lines to the inch, sixty characters across. Colours are
+ * left to the theme; print is always black.
+ *
+ * Every selector starts at .fountain. The app loads this file scoped to
+ * the preview, like a theme; exported HTML carries it as written.
+ */
+
+.fountain {
+  box-sizing: content-box;
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  font-size: 12pt;
+  line-height: 1;
+  text-align: left;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-variant-ligatures: none;
+}
+
+/* Some themes put a font on every element (Solarized's `html *`), so the
+   face and size are handed down explicitly. Weight and style are left
+   alone here: bold and italic text keep theirs. */
+.fountain * {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.fountain p {
+  margin: 1em 0 0;
+  padding: 0;
+  border: 0;
+  font-weight: normal;
+  font-style: normal;
+  text-align: left;
+  text-indent: 0;
+  overflow-wrap: break-word;
+}
+
+/* Each block follows a scroll-sync anchor, so the first block is the
+   anchor's sibling, not the container's first child. */
+.fountain > .src-line:first-child + * {
+  margin-top: 0;
+}
+
+.fountain .fountain-scene-heading {
+  position: relative;
+  margin-top: 2em;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.fountain .fountain-scene-number {
+  position: absolute;
+  right: 100%;
+  margin-right: 2ch;
+  font-weight: normal;
+}
+
+.fountain .fountain-action {
+  white-space: pre-wrap;
+}
+
+.fountain .fountain-dialogue-block {
+  margin-top: 1em;
+}
+
+.fountain .fountain-dialogue-block p {
+  margin-top: 0;
+}
+
+.fountain .fountain-character {
+  margin-left: 22ch;
+}
+
+.fountain .fountain-parenthetical {
+  margin-left: 16ch;
+  max-width: 25ch;
+}
+
+.fountain .fountain-dialogue {
+  margin-left: 10ch;
+  max-width: 35ch;
+}
+
+.fountain .fountain-dual {
+  display: flex;
+  gap: 2ch;
+  margin-top: 1em;
+}
+
+.fountain .fountain-dual .fountain-dialogue-block {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.fountain .fountain-dual .fountain-character {
+  margin-left: 10ch;
+}
+
+.fountain .fountain-dual .fountain-parenthetical {
+  margin-left: 4ch;
+  max-width: none;
+}
+
+.fountain .fountain-dual .fountain-dialogue {
+  margin-left: 0;
+  max-width: none;
+}
+
+.fountain .fountain-transition {
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.fountain .fountain-centered {
+  text-align: center;
+}
+
+.fountain .fountain-lyric {
+  font-style: italic;
+}
+
+.fountain .fountain-page-break {
+  margin: 2em 0;
+  border-top: 1px dashed currentColor;
+  opacity: 0.4;
+}
+
+.fountain .fountain-title-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 36em;
+  margin-bottom: 2em;
+  padding-bottom: 2em;
+  border-bottom: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.fountain .fountain-title-main {
+  margin: auto 0;
+}
+
+.fountain .fountain-title-main p {
+  text-align: center;
+}
+
+.fountain .fountain-title-info {
+  margin-top: auto;
+}
+
+/* The app keeps these print rules unscoped, so they need !important to
+   beat its scoped screen rules above. */
+@media print {
+  /* The text starts 1.5in from the left edge. Half of that is page margin
+     and half is padding, so scene numbers have room to print: anything in
+     the page margin itself is clipped. */
+  @page screenplay {
+    size: letter;
+    margin: 1in 1in 1in 0.75in;
+  }
+
+  .fountain {
+    page: screenplay;
+    padding-left: 0.75in !important;
+  }
+
+  .fountain,
+  .fountain * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+
+  .fountain .fountain-title-page {
+    min-height: 8.5in !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border: 0 !important;
+    break-after: page;
+  }
+
+  .fountain .fountain-page-break {
+    margin: 0 !important;
+    border: 0 !important;
+    break-after: page;
+  }
+
+  /* A forced break keeps the top margin of what follows it, which would
+     start that page lower than the others. */
+  .fountain .fountain-title-page + .src-line + *,
+  .fountain .fountain-page-break + .src-line + * {
+    margin-top: 0 !important;
+  }
+
+  .fountain .fountain-scene-heading,
+  .fountain .fountain-character,
+  .fountain .fountain-parenthetical {
+    break-after: avoid;
+  }
+
+  .fountain .fountain-dialogue,
+  .fountain .fountain-action {
+    orphans: 2;
+    widows: 2;
+  }
+}

@@ -86,6 +86,11 @@ describe("previewFontCss", () => {
     }
     expect(css).toContain("'OpenDyslexic', Georgia, serif !important");
   });
+
+  it("leaves a screenplay in its typewriter face", () => {
+    const css = previewFontCss({ kind: "system", family: "Georgia" }, "#preview");
+    expect(css).toMatch(/:not\([^)]*\.fountain, \.fountain \*[^)]*\)/);
+  });
 });
 
 describe("selectValue", () => {

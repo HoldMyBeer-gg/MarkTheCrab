@@ -49,6 +49,12 @@
         "description": "Markdown text document",
         "role": "Editor",
         "mimeType": "text/markdown"
+      },
+      {
+        "ext": ["fountain", "spmd"],
+        "name": "Fountain Screenplay",
+        "description": "Fountain screenplay",
+        "role": "Editor"
       }
     ]
   },

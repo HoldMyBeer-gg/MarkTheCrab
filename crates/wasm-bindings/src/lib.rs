@@ -1,3 +1,4 @@
+use markdown_core::Format;
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen(js_name = renderMarkdown)]
@@ -25,9 +26,10 @@ impl RenderedDocument {
     }
 }
 
+/// `format` is a `markdown_core::Format` name; left out, it's Markdown.
 #[wasm_bindgen(js_name = renderDocument)]
-pub fn render_document(text: &str) -> RenderedDocument {
-    let doc = markdown_core::render_document(text);
+pub fn render_document(text: &str, format: Option<String>) -> RenderedDocument {
+    let doc = markdown_core::render_as(text, named_format(format));
     RenderedDocument {
         html: doc.html,
         css: doc.css,
@@ -35,8 +37,18 @@ pub fn render_document(text: &str) -> RenderedDocument {
 }
 
 #[wasm_bindgen(js_name = exportHtml)]
-pub fn export_html(text: &str, styled: bool, theme: &str, custom_css: &str) -> String {
-    markdown_core::export_html(text, styled, theme, custom_css)
+pub fn export_html(
+    text: &str,
+    styled: bool,
+    theme: &str,
+    custom_css: &str,
+    format: Option<String>,
+) -> String {
+    markdown_core::export_html_as(text, named_format(format), styled, theme, custom_css)
+}
+
+fn named_format(name: Option<String>) -> Format {
+    name.as_deref().map(Format::from_name).unwrap_or_default()
 }
 
 #[wasm_bindgen(js_name = getCredits)]
