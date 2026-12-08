@@ -121,6 +121,10 @@ describe("site links and images", () => {
 });
 
 describe("site map and robots", () => {
+  it("is addressed at its own domain", () => {
+    expect(SITE_URL).toBe("https://markthecrab.holdmybeer.gg");
+  });
+
   it("lists every page in the sitemap by its canonical address", () => {
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
     const expected = pages

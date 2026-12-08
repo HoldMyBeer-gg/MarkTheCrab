@@ -18,7 +18,7 @@ const mascotDir = join(root, "src", "assets", "mascot");
 
 // Where the site is served from, without a trailing slash. Canonical links,
 // the sitemap and social cards need the full address.
-export const SITE_URL = (process.env.SITE_URL ?? "https://holdmybeer-gg.github.io/MarkTheCrab").replace(/\/$/, "");
+export const SITE_URL = (process.env.SITE_URL ?? "https://markthecrab.holdmybeer.gg").replace(/\/$/, "");
 
 export const REPO_URL = "https://github.com/HoldMyBeer-gg/MarkTheCrab";
 
