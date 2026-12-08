@@ -1,5 +1,5 @@
 import { EditorView, keymap, lineNumbers, highlightActiveLineGutter, highlightActiveLine, drawSelection, rectangularSelection, crosshairCursor, highlightSpecialChars } from "@codemirror/view";
-import { EditorState, EditorSelection, Compartment } from "@codemirror/state";
+import { EditorState, EditorSelection, Compartment, Facet } from "@codemirror/state";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { languages } from "@codemirror/language-data";
 import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo } from "@codemirror/commands";
@@ -9,10 +9,11 @@ import { syntaxHighlighting, defaultHighlightStyle, HighlightStyle, bracketMatch
 import { tags as t } from "@lezer/highlight";
 import { spellcheckExtension } from "./spellcheck.js";
 import { emojiCompletion } from "./emoji.js";
+import { fountain } from "./fountain-lang.js";
 
 // Override: the stock defaultHighlightStyle underlines anything tagged as a
-// heading, and lezer-markdown also tags table-header cells as headings —
-// both look ugly in a source editor. Keep bold, drop the underline.
+// heading, and lezer-markdown also tags table-header cells as headings.
+// Both look ugly in a source editor. Keep bold, drop the underline.
 const mtcHighlightOverrides = HighlightStyle.define([
   { tag: t.heading, fontWeight: "bold", textDecoration: "none" },
 ]);
@@ -25,6 +26,31 @@ const fontFamilyCompartment = new Compartment();
 const spellcheckCompartment = new Compartment();
 const emojiCompartment = new Compartment();
 const readOnlyCompartment = new Compartment();
+const formatCompartment = new Compartment();
+
+// The document's format ("markdown" or "fountain", see format.js) lives in
+// its state, next to the language support that goes with it. Unlike the
+// settings above it belongs to the document, so each tab carries its own.
+const formatFacet = Facet.define({ combine: (values) => values[0] ?? "markdown" });
+
+function formatExtension(format) {
+  return format === "fountain"
+    ? [formatFacet.of("fountain"), fountain()]
+    : [formatFacet.of("markdown"), markdown({ base: markdownLanguage, codeLanguages: languages })];
+}
+
+export function docFormat(state) {
+  return state.facet(formatFacet);
+}
+
+// Effects that switch a document to `format`, keeping its text and history.
+export function formatEffects(format) {
+  return formatCompartment.reconfigure(formatExtension(format));
+}
+
+export function setDocFormat(view, format) {
+  if (docFormat(view.state) !== format) view.dispatch({ effects: formatEffects(format) });
+}
 
 const fontSizeTheme = (size) =>
   EditorView.theme({
@@ -69,7 +95,7 @@ function themeExtension() {
       ];
 }
 
-function buildExtensions() {
+function buildExtensions(format = "markdown") {
   return [
     lineNumbersCompartment.of(editorConfig.lineNumbers ? lineNumbers() : []),
     highlightActiveLineGutter(),
@@ -90,7 +116,7 @@ function buildExtensions() {
     emojiCompartment.of(editorConfig.emoji ? emojiCompletion() : []),
     themeCompartment.of(themeExtension()),
     readOnlyCompartment.of(EditorState.readOnly.of(false)),
-    markdown({ base: markdownLanguage, codeLanguages: languages }),
+    formatCompartment.of(formatExtension(format)),
     keymap.of([
       indentWithTab,
       ...defaultKeymap,
@@ -119,8 +145,8 @@ export function createEditor(parent, { onChange, onCursorChange }) {
 }
 
 // Build a fresh document state (for a new tab) using the current settings.
-export function createDocState(content = "") {
-  return EditorState.create({ doc: content, extensions: buildExtensions() });
+export function createDocState(content = "", format = "markdown") {
+  return EditorState.create({ doc: content, extensions: buildExtensions(format) });
 }
 
 // Swap the view to another tab's stored state, reconfiguring its compartments
@@ -150,7 +176,7 @@ export function reloadedDocState(oldState, content) {
   return EditorState.create({
     doc: content,
     selection: EditorSelection.cursor(head),
-    extensions: buildExtensions(),
+    extensions: buildExtensions(docFormat(oldState)),
   });
 }
 

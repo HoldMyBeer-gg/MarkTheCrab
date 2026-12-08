@@ -3,7 +3,7 @@
 </p>
 
 
-A cross-platform markdown editor built on [Tauri](https://v2.tauri.app/) + Rust + [CodeMirror 6](https://codemirror.net/). Meet Mark — he sweats when your mermaid syntax breaks, bounces when you tap him, and celebrates when you save.
+A cross-platform markdown editor built on [Tauri](https://v2.tauri.app/) + Rust + [CodeMirror 6](https://codemirror.net/). Meet Mark: he sweats when your mermaid syntax breaks, bounces when you tap him, and celebrates when you save.
 
 ## Features
 
@@ -11,6 +11,7 @@ A cross-platform markdown editor built on [Tauri](https://v2.tauri.app/) + Rust 
 - **Math.** Inline and display KaTeX with `$x^2$`, `$$…$$`, `\(…\)`, `\[…\]`, and ` ```katex ` / ` ```math ` fences. Lazy-rendered, so multi-thousand-equation docs don't block the main thread.
 - **Diagrams.** Mermaid in ` ```mermaid ` fences, also lazy.
 - **Custom markdown.** `==highlight==`, `^superscript^`, `~subscript~`, checklists, footnotes, autolinks, smart punctuation, `[TOC]`.
+- **Screenplays.** Open or save a `.fountain` file and Mark edits [Fountain](https://fountain.io): scene headings, character cues and notes are coloured in the editor, and the preview is a screenplay page in 12pt Courier with standard margins. Title pages, parentheticals, dual dialogue, lyrics, centred text, scene numbers and page breaks are supported. `Ctrl+P` prints it on US Letter in black on white, whatever the theme.
 - **Ten themes.** GitHub, Dark, Foghorn, Handwriting, Markdown, Metro Vibes (light + dark), Modern, Solarized (dark + light). Scoped at load time so they style only the preview, never the app chrome.
 - **Custom CSS.** Scoped editor for writing your own preview rules.
 - **Accessibility.** OpenDyslexic bundled under OFL-1.1, RTL text direction, spellcheck toggle.
@@ -52,10 +53,10 @@ iOS and Android targets are planned via Tauri mobile. The icon sets are already 
 
 ## Credits & attribution
 
-The preview themes in `src/themes/` are derived from the [Remarkable](https://github.com/jamiemcg/Remarkable) markdown editor by Jamie McGowan (MIT). Every other bundled dependency — CodeMirror, highlight.js, KaTeX, Mermaid, pulldown-cmark, ammonia, regex-lite, Tauri — is reproduced verbatim in the **About** dialog inside the app (`src-tauri/third-party-licenses/`).
+The preview themes in `src/themes/` are derived from the [Remarkable](https://github.com/jamiemcg/Remarkable) markdown editor by Jamie McGowan (MIT). Every other bundled dependency (CodeMirror, highlight.js, KaTeX, Mermaid, pulldown-cmark, ammonia, regex-lite, Tauri) is reproduced verbatim in the **About** dialog inside the app (`src-tauri/third-party-licenses/`).
 
 OpenDyslexic font © Abbie Gonzalez, under the [SIL Open Font License 1.1](src-tauri/third-party-licenses/OpenDyslexic-OFL.txt). A copy of the OFL ships next to the font files per the license's redistribution requirement.
 
 ## License
 
-[MIT](LICENSE) — original MarkTheCrab work © jabberwock, 2026. Remarkable-derived portions © Jamie McGowan, 2024.
+[MIT](LICENSE). Original MarkTheCrab work © jabberwock, 2026. Remarkable-derived portions © Jamie McGowan, 2024.

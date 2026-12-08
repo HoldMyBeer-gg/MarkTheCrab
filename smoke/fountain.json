@@ -1,0 +1,38 @@
+{
+  "name": "fountain",
+  "covers": "A .fountain file given on the command line opens as a screenplay: the tab carries its name, and the preview shows the scene heading with its #7# number lifted out, the parenthetical as its own paragraph and the action line without its [[note]].",
+  "platforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "verified": { "windows": "2026-12-03" },
+  "setup": [
+    {
+      "shell": "printf 'INT. VAN - NIGHT #7#\\n\\nStatic on the scanner. [[check the prop]]\\n\\nDEAN\\n(quietly)\\nGo.\\n' > \"$SMOKE/sides.fountain\""
+    }
+  ],
+  "launch": [
+    "sides.fountain"
+  ],
+  "phases": [],
+  "checks": [
+    {
+      "present": { "name": "sides.fountain" }
+    },
+    {
+      "present": { "name": "INT. VAN - NIGHT", "count": 1 },
+      "note": "Only the preview has the heading without its scene number; the editor's line still ends in #7#. Rendered as Markdown the preview would keep the #7# too."
+    },
+    {
+      "present": { "name": "(quietly)", "count": 2 },
+      "note": "Once as the editor's line, once as its own paragraph in the preview. Rendered as Markdown, the preview would run cue, parenthetical and speech together in one paragraph."
+    },
+    {
+      "present": { "name": "Static on the scanner.", "count": 1 },
+      "only": ["windows"],
+      "note": "The preview's action line with the note left out. The editor styles the note as a separate run, so its own piece of the line ends in a space and doesn't match. Windows only until another platform's run shows how its tree splits the editor line."
+    }
+  ],
+  "notes": "No input is sent: the script launches the app on a file and reads the tree, so it leaves keyboard and mouse alone. Not covered here: Save As to a .fountain name switching an open tab to a screenplay (native dialog), and printing. Names confirmed on the 2026-12-03 Windows run (WebView2)."
+}

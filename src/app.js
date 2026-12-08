@@ -1,4 +1,4 @@
-import { createEditor, createDocState, activateState, reloadedDocState, getContent, setNightMode, setLineNumbers, setWordWrap, setFontSize, setFontFamily, setSpellcheck, setEmoji, wrapSelection, insertAtCursor, insertAtLineStart, getWordCount, editorUndo, editorRedo, openFind } from "./editor.js";
+import { createEditor, createDocState, activateState, reloadedDocState, docFormat, setDocFormat, formatEffects, getContent, setNightMode, setLineNumbers, setWordWrap, setFontSize, setFontFamily, setSpellcheck, setEmoji, wrapSelection, insertAtCursor, insertAtLineStart, getWordCount, editorUndo, editorRedo, openFind } from "./editor.js";
 import hljs from "./hljs-setup.js";
 import { Mascot } from "./mascot.js";
 
@@ -14,6 +14,7 @@ import { searchEmoji } from "./emoji.js";
 import { EMOJI_GROUPS } from "./emoji-data.js";
 import { parseFontSetting, fontSettingValue, fontStack, selectValue, filterFamilies, previewFontCss } from "./fonts.js";
 import { saveTab, saveTabAs, reloadTab, statAll, findTabByPath, createPauseGate, wrapDialogs } from "./tab-io.js";
+import { formatForPath, formatOfTab, openFilters, saveFilters, defaultSaveName, withExtension, isDocumentName, isImageName, sortDropped, printTitle } from "./format.js";
 
 // Raised while a save/open is mid-flight or any native dialog is up, so the
 // focus event from a closing sheet can't start an external-change check that
@@ -185,7 +186,7 @@ function refreshEmptyMascot() {
     host.classList.add("visible");
   } else if (host.classList.contains("visible")) {
     host.classList.remove("visible");
-    // Wait for the fade, then clear the DOM — but only if still non-empty.
+    // Wait for the fade, then clear the DOM, but only if still non-empty.
     setTimeout(() => {
       if (!(!currentFile && !getContent(editor).trim())) {
         host.innerHTML = "";
@@ -351,6 +352,7 @@ function applySettings() {
   }
 
   applyTheme(settings.theme);
+  applyFormatCss();
   applyCustomCss(settings.custom_css);
 
   applyFontFamily(settings.font_family);
@@ -563,10 +565,24 @@ async function applyTheme(themeName) {
   const style = document.createElement("style");
   style.id = "theme-css";
   style.textContent = scoped;
-  // The theme loads asynchronously; keep it ahead of the document's own
-  // <style> rules so those win ties, whichever arrives first.
-  document.head.insertBefore(style, document.getElementById("doc-css"));
+  // The theme loads asynchronously; keep it ahead of the format layout and
+  // the document's own <style> rules so those win ties, whichever arrives
+  // first.
+  const later = document.getElementById("format-css") ?? document.getElementById("doc-css");
+  document.head.insertBefore(style, later);
   currentThemeLink = style;
+}
+
+// Layout a format needs whatever the theme: the screenplay page for
+// Fountain. Scoped like a theme, so its rules outrank the theme's by one
+// class and only reach the preview. Markdown needs none.
+async function applyFormatCss() {
+  if (document.getElementById("format-css")) return;
+  const res = await fetch("styles/fountain.css");
+  const style = document.createElement("style");
+  style.id = "format-css";
+  style.textContent = scopeThemeCss(await res.text(), "#preview", { paneScope: "#preview-pane" });
+  document.head.insertBefore(style, document.getElementById("doc-css"));
 }
 
 
@@ -608,14 +624,32 @@ async function updatePreview(content) {
     corner.classList.add("visible");
   }, 400);
 
-  const [html, css] = await invoke("render_document", { text: content });
+  const format = docFormat(editor.state);
+  const [html, css] = await invoke("render_document", { text: content, format });
   if (gen !== _renderGen) return;
   previewEl.innerHTML = html;
+  previewPane.dataset.format = format;
   applyDocumentCss(css);
 
   resolvePreviewImageSrcs();
 
-  // Highlight code blocks (skip mermaid/katex/math — those are replaced by
+  // Code highlighting, math and diagrams belong to Markdown. In a screenplay
+  // two dollar signs on a line are two prices, not a formula.
+  if (format === "markdown") await renderMarkdownExtras();
+
+  // Render done: cancel the pending thinking mascot or hide it if shown.
+  clearTimeout(thinkingTimer);
+  const corner = document.getElementById("preview-mascot");
+  if (corner && corner.classList.contains("visible")) {
+    corner.classList.remove("visible");
+    setTimeout(() => {
+      if (!corner.classList.contains("visible")) corner.innerHTML = "";
+    }, 320);
+  }
+}
+
+async function renderMarkdownExtras() {
+  // Highlight code blocks (skip mermaid/katex/math: those are replaced by
   // their own render passes and shouldn't be syntax-coloured first)
   previewEl.querySelectorAll("pre code").forEach((block) => {
     if (!window.hljs) return;
@@ -635,16 +669,6 @@ async function updatePreview(content) {
   renderFencedKatex();
   renderMathInPreview();
   await renderMermaidInPreview();
-
-  // Render done — cancel the pending thinking mascot or hide it if shown.
-  clearTimeout(thinkingTimer);
-  const corner = document.getElementById("preview-mascot");
-  if (corner && corner.classList.contains("visible")) {
-    corner.classList.remove("visible");
-    setTimeout(() => {
-      if (!corner.classList.contains("visible")) corner.innerHTML = "";
-    }, 320);
-  }
 }
 
 // ────── Lazy fenced-block rendering (KaTeX + Mermaid) ─────────────
@@ -970,9 +994,25 @@ function newTab({ file = null, mtime = null, content = "", title = null } = {}) 
     mtime,
     title,
     isModified: false,
-    state: createDocState(content),
+    state: createDocState(content, formatForPath(file || title)),
     scrollTop: 0,
   };
+}
+
+// Bring a tab's editor language and preview in line with its file name,
+// which Save As can change: notes.md saved as scene.fountain is a screenplay
+// from then on.
+function syncTabFormat(t) {
+  const format = formatOfTab(t);
+  if (t.id !== activeTabId) {
+    if (docFormat(t.state) !== format) {
+      t.state = t.state.update({ effects: formatEffects(format) }).state;
+    }
+    return;
+  }
+  if (docFormat(editor.state) === format) return;
+  setDocFormat(editor, format);
+  updatePreview(getContent(editor));
 }
 
 // Open a brand-new document in a fresh tab and focus it.
@@ -1024,7 +1064,7 @@ async function closeTab(id) {
 
 async function closeOtherTabs(keepId) {
   // Snapshot ids now; closeTab mutates `tabs` as it goes. A cancelled
-  // discard prompt leaves its tab in place — stop there so the user doesn't
+  // discard prompt leaves its tab in place. Stop there so the user doesn't
   // keep re-answering prompts for tabs they already said to keep.
   const targets = tabs.filter((t) => t.id !== keepId).map((t) => t.id);
   for (const id of targets) {
@@ -1135,12 +1175,7 @@ async function newWindow() {
 }
 
 async function openFile() {
-  const path = await open({
-    filters: [
-      { name: "Markdown", extensions: ["md", "markdown", "txt"] },
-      { name: "All Files", extensions: ["*"] },
-    ],
-  });
+  const path = await open({ filters: openFilters() });
   if (!path) return;
   try {
     await loadFile(path);
@@ -1171,7 +1206,7 @@ async function loadFileNow(path) {
   if (cur && !cur.file && !cur.isModified && getContent(editor).trim() === "") {
     Object.assign(cur, {
       file: path, mtime, title: null, isModified: false, scrollTop: 0,
-      state: createDocState(content),
+      state: createDocState(content, formatForPath(path)),
     });
     activeTabId = null; // force mountTab to perform the swap
     mountTab(cur);
@@ -1280,11 +1315,8 @@ async function saveFileAs() {
   if (isMobile) return saveFileAsMobile();
   const t = activeTab();
   const path = await save({
-    filters: [
-      { name: "Markdown", extensions: ["md"] },
-      { name: "All Files", extensions: ["*"] },
-    ],
-    defaultPath: t?.file || "untitled.md",
+    filters: saveFilters(formatOfTab(t)),
+    defaultPath: defaultSaveName(t),
   });
   if (!path) return;
   return saveTabToPath(t, path);
@@ -1332,6 +1364,7 @@ async function afterSave(t) {
     statusFile.textContent = tabTitle(t);
     invoke("set_current_file", { path: t.file });
   }
+  syncTabFormat(t);
   renderTabs();
   Mascot.flash("#mascot-slot", "celebrating", 1200, 32);
   await refreshRecentFiles();
@@ -1344,10 +1377,10 @@ async function afterSave(t) {
 // absolute path, which stays inside the sandbox.
 async function saveFileAsMobile() {
   const t = activeTab();
-  const suggested = t?.file ? t.file.split("/").pop() : "untitled.md";
+  const suggested = defaultSaveName(t).split("/").pop();
   const name = await promptFilename(suggested);
   if (!name) return;
-  const finalName = /\.\w+$/.test(name) ? name : `${name}.md`;
+  const finalName = withExtension(name, formatOfTab(t));
 
   let dir;
   try {
@@ -1403,16 +1436,22 @@ async function printPreview() {
 
   // Ensure the preview is rendered with current content; the print CSS
   // (see styles/app.css) hides chrome so only the preview prints. On
-  // macOS, Tauri routes window.print() through its webview plugin — that
+  // macOS, Tauri routes window.print() through its webview plugin: that
   // requires the `core:webview:allow-print` permission (see
   // capabilities/default.json).
   const wasHidden = !previewVisible;
   if (wasHidden) togglePreview(true);
   await updatePreview(getContent(editor));
   await new Promise((r) => setTimeout(r, 50));
+  // The print dialog names the job after the page title, and offers it as
+  // the file name of a saved PDF: the document's name, not the app's.
+  document.title = printTitle(activeTab());
+  window.addEventListener("afterprint", () => { document.title = APP_TITLE; }, { once: true });
   window.print();
   if (wasHidden) togglePreview(false);
 }
+
+const APP_TITLE = document.title;
 
 // iOS share: build a styled HTML file of the rendered document and hand it
 // to the native share sheet, which includes Print and Save to PDF.
@@ -1423,8 +1462,9 @@ async function sharePreviewMobile() {
     styled: true,
     theme: settings.theme,
     customCss: settings.custom_css,
+    format: docFormat(editor.state),
   });
-  const base = (currentFile ? currentFile.split("/").pop() : "untitled").replace(/\.\w+$/, "");
+  const base =(currentFile ? currentFile.split("/").pop() : "untitled").replace(/\.\w+$/, "");
   const file = new File([html], `${base}.html`, { type: "text/html" });
 
   try {
@@ -1456,6 +1496,7 @@ async function exportHtml(styled) {
     styled,
     theme: settings.theme,
     customCss: settings.custom_css,
+    format: docFormat(editor.state),
   });
   await invoke("write_file", { path, content: html });
 }
@@ -1573,7 +1614,7 @@ function setupPreviewLinks() {
         window.open(a.href, "_blank", "noopener");
       }
     } catch (_) {
-      /* swallow — protecting the document is what matters */
+      /* swallow: protecting the document is what matters */
     }
   });
 }
@@ -1708,7 +1749,7 @@ function setupDialogs() {
     document.getElementById("image-dialog").close();
   // iOS: drive the in-dialog file input (the WKWebView photo/Files picker)
   // and embed the chosen image directly. The input is a child of the modal
-  // dialog so its picker presents from an active, non-inert subtree — the
+  // dialog so its picker presents from an active, non-inert subtree: the
   // earlier body-appended input couldn't present its secondary picker.
   const imageFileInput = document.getElementById("image-file-input");
   imageFileInput.addEventListener("change", async () => {
@@ -1865,7 +1906,7 @@ function setupSettingsDialog() {
 }
 
 // Emoji button: raise the OS emoji picker where we can (macOS), otherwise
-// just return focus to the editor — the `:shortcode` / `:)` completion is the
+// just return focus to the editor: the `:shortcode` / `:)` completion is the
 // cross-platform way in and works everywhere regardless.
 async function openEmojiPicker() {
   // macOS has a good native palette; everywhere else (Windows, Linux,
@@ -2047,10 +2088,9 @@ async function showAbout() {
 }
 
 // Image helpers
-const IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|svg|webp|bmp|ico|tiff?)$/i;
 
 // Read a picked file's bytes and build a base64 data URL. Goes through
-// arrayBuffer() rather than FileReader.readAsDataURL — iOS hands back
+// arrayBuffer() rather than FileReader.readAsDataURL: iOS hands back
 // iCloud/HEIC-backed Files that FileReader can fail to read, while
 // arrayBuffer() materializes them reliably.
 async function fileToDataUrl(file) {
@@ -2061,7 +2101,7 @@ async function fileToDataUrl(file) {
 
 async function handleImageFile(file) {
   // On iOS there's no stable sibling images/ dir to reference, so embed the
-  // image inline as a data URL — it always renders and travels with the doc.
+  // image inline as a data URL: it always renders and travels with the doc.
   if (isMobile) {
     const dataUrl = await fileToDataUrl(file);
     insertAtCursor(editor, `![${file.name || "image"}](${dataUrl})\n`);
@@ -2091,18 +2131,44 @@ function setupDragDrop() {
     if (!files || files.length === 0) return;
 
     for (const file of files) {
-      if (file.name.match(/\.(md|markdown|txt)$/i)) {
-        // Markdown file: open it in a new tab. The browser sandbox gives no
-        // real path, so it lands as an Untitled tab carrying the dropped name.
+      if (isDocumentName(file.name)) {
+        // A document: open it in a new tab. The browser sandbox gives no
+        // real path, so it lands as an Untitled tab carrying the dropped
+        // name, which also decides its format.
         const text = await file.text();
         openInNewTab({ content: text, title: file.name });
-        return; // Only open one markdown file
-      } else if (file.name.match(IMAGE_EXTENSIONS)) {
+        return; // Only open one document
+      } else if (isImageName(file.name)) {
         // Image file: save to images/ and insert reference
         await handleImageFile(file);
       }
     }
   });
+
+  // The desktop app never gets that drop event for files: the window takes
+  // the drop itself and reports the paths. Real paths, so a dropped document
+  // opens as its file, in its own tab, and saves back to it.
+  if (!isBrowser) {
+    listenScoped("tauri://drag-drop", (e) => openDroppedPaths(e.payload?.paths));
+  }
+}
+
+async function openDroppedPaths(paths) {
+  const { documents, images } = sortDropped(paths);
+  for (const path of documents) {
+    try {
+      await loadFile(path);
+    } catch (err) {
+      await message(`Couldn't open ${path}: ${err}`, { title: "Open failed", kind: "error" });
+    }
+  }
+  // Images dropped on their own go into the document, by path, the way the
+  // Insert Image dialog adds them. A screenplay has nowhere to put one.
+  if (documents.length > 0 || docFormat(editor.state) !== "markdown") return;
+  for (const path of images) {
+    const name = path.split(/[\\/]/).pop();
+    insertAtCursor(editor, `![${name}](${encodeMarkdownUrl(path)})\n`);
+  }
 }
 
 // Clipboard paste: detect image data and save it
@@ -2230,7 +2296,7 @@ function setupExternalChangeWatch() {
   }, EXTERNAL_POLL_MS);
 }
 
-// Synchronized scrolling — source-map based.
+// Synchronized scrolling, source-map based.
 // Rust emits empty <a class="src-line" data-src-line="N"> anchors before
 // every top-level block in the preview. We build a sorted [{line, top}]
 // list from those and interpolate between them as the editor scrolls.
@@ -2244,7 +2310,7 @@ function setupExternalChangeWatch() {
   // and WKWebView can deliver that echo several frames late. The old
   // single-rAF `isSyncing` flag had already cleared by then, so the
   // follower treated the echo as a real user scroll and yanked the
-  // driver back — scrolling the editor to the bottom made it crawl
+  // driver back: scrolling the editor to the bottom made it crawl
   // back to the top. Track an owner with a short timeout instead: it
   // outlives a late echo, and every genuine scroll event refreshes it.
   let scrollOwner = null; // "editor" | "preview" | null
@@ -2271,7 +2337,7 @@ function setupExternalChangeWatch() {
     const nodes = previewEl.querySelectorAll("a.src-line[data-src-line]");
     // On huge docs (test.md has ~4000 top-level blocks) taking getBoundingClientRect
     // for every marker on every scroll event is a bottleneck. Sample uniformly to
-    // keep the marker list bounded — the interpolation between samples is enough
+    // keep the marker list bounded: the interpolation between samples is enough
     // for smooth sync.
     const MAX_MARKERS = 500;
     const stride = nodes.length > MAX_MARKERS ? Math.ceil(nodes.length / MAX_MARKERS) : 1;
@@ -2280,7 +2346,7 @@ function setupExternalChangeWatch() {
       const el = nodes[i];
       const line = parseInt(el.dataset.srcLine, 10);
       if (Number.isNaN(line)) continue;
-      // Use the following element's top if present — the empty <a> often
+      // Use the following element's top if present: the empty <a> often
       // sits inline, whereas the real block is where the user thinks the
       // content starts.
       const target = el.nextElementSibling || el;

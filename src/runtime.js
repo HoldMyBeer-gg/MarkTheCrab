@@ -217,7 +217,7 @@ async function createBrowserApi() {
         return wasm.renderMarkdown(args.text ?? "");
 
       case "render_document": {
-        const doc = wasm.renderDocument(args.text ?? "");
+        const doc = wasm.renderDocument(args.text ?? "", args.format ?? undefined);
         const out = [doc.html, doc.css];
         doc.free();
         return out;
@@ -232,6 +232,7 @@ async function createBrowserApi() {
           !!args.styled,
           args.theme ?? "github",
           args.customCss ?? args.custom_css ?? "",
+          args.format ?? undefined,
         );
 
       case "get_credits":
@@ -301,7 +302,7 @@ async function createBrowserApi() {
         return currentFile;
 
       case "save_image": {
-        // Embed as data URL — browser can't write to a sibling images/ dir
+        // Embed as data URL: browser can't write to a sibling images/ dir
         // without a directory handle. The returned data URL is what gets
         // inlined into the markdown.
         const bytes = new Uint8Array(args.imageData ?? args.image_data ?? []);

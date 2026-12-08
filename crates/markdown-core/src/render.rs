@@ -89,7 +89,7 @@ pub fn render_document(input: &str) -> RenderedDocument {
     // Post-process HTML for custom syntax that can't be done at the event level
     let html_output = postprocess_custom_html(&html_output);
 
-    // Sanitize with ammonia — allow safe HTML only
+    // Sanitize with ammonia: allow safe HTML only
     RenderedDocument {
         html: sanitize_html(&html_output),
         css,
@@ -137,7 +137,7 @@ fn extract_style_blocks(html: &str) -> (String, String) {
     (out, css.join("\n"))
 }
 
-// Sentinel characters in the Unicode Private Use Area — chosen so they
+// Sentinel characters in the Unicode Private Use Area, chosen so they
 // don't collide with anything a user would reasonably type and so
 // pulldown-cmark, CommonMark escaping, and ammonia all pass them through
 // as plain text.
@@ -206,7 +206,7 @@ fn mask_code(input: &str, sidebar: &mut Vec<String>) -> String {
 // Rewrite indented numeric list markers to `1.` so they nest under the
 // parent list item. CommonMark forbids markers other than `1` from
 // interrupting a paragraph, which is exactly what an indented `3. foo`
-// following `2. bar` tries to do — so without this rewrite, the line
+// following `2. bar` tries to do, so without this rewrite, the line
 // gets eaten as continuation text. Only touches lines with 3+ spaces of
 // indent and a numeric marker that the previous non-blank line was
 // itself a list item, so plain prose paragraphs starting "42. The…"
@@ -638,7 +638,7 @@ fn byte_offset_to_line(offset: usize, line_starts: &[usize]) -> usize {
     }
 }
 
-fn html_escape(s: &str) -> String {
+pub(crate) fn html_escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {
         match c {
@@ -707,7 +707,7 @@ fn process_subscript(line: &str) -> String {
 
     while i < len {
         if bytes[i] == b'~' && (i + 1 >= len || bytes[i + 1] != b'~') {
-            // Single tilde — look for closing single tilde
+            // Single tilde: look for closing single tilde
             let start = i + 1;
             if let Some(pos) = line[start..].find('~') {
                 let end = start + pos;
@@ -836,7 +836,7 @@ fn prefix_fragment_links(html: &str) -> String {
     out
 }
 
-fn sanitize_html(html: &str) -> String {
+pub(crate) fn sanitize_html(html: &str) -> String {
     prefix_fragment_links(&sanitize_html_inner(html))
 }
 

@@ -42,8 +42,9 @@ export function fontStack(choice, fallback = "monospace") {
   return "";
 }
 
-// Preview elements that keep their own font whatever the preview font is.
-const PREVIEW_KEEPS_FONT = "code, pre, pre *, kbd, samp, .katex, .katex *, svg, svg *";
+// Preview elements that keep their own font whatever the preview font is. A
+// screenplay's layout is measured in characters of its typewriter face.
+const PREVIEW_KEEPS_FONT = "code, pre, pre *, kbd, samp, .katex, .katex *, svg, svg *, .fountain, .fountain *";
 
 // CSS putting the chosen font on all preview text. Themes give elements
 // their own font (Solarized's `html *`, most themes' p/h1), so the preview

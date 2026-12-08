@@ -1,6 +1,8 @@
 #[cfg(desktop)]
 use crate::menu;
 use crate::settings::Settings;
+use markdown_core::Format;
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -33,10 +35,16 @@ pub fn render_markdown(text: &str) -> String {
 
 /// `[html, css]`: the preview HTML and the CSS from the document's own
 /// `<style>` blocks, which the frontend scopes to the preview.
+///
+/// `format` is a `markdown_core::Format` name; left out, it's Markdown.
 #[tauri::command]
-pub fn render_document(text: &str) -> (String, String) {
-    let doc = markdown_core::render_document(text);
+pub fn render_document(text: &str, format: Option<String>) -> (String, String) {
+    let doc = markdown_core::render_as(text, named_format(format));
     (doc.html, doc.css)
+}
+
+fn named_format(name: Option<String>) -> Format {
+    name.as_deref().map(Format::from_name).unwrap_or_default()
 }
 
 // Lets the frontend branch its file UI by target. iOS has no native
@@ -75,7 +83,7 @@ pub fn get_credits() -> String {
 
 /// Open the operating system's native emoji / character picker.
 ///
-/// macOS exposes this directly (`orderFrontCharacterPalette:` — the panel
+/// macOS exposes this directly (`orderFrontCharacterPalette:`, the panel
 /// Cmd+Ctrl+Space summons), so we can give the user a click-to-open button.
 /// Other platforms have no dependable way to raise their picker from a
 /// webview, so this reports back and the frontend falls back to the built-in
@@ -156,7 +164,17 @@ pub fn read_file(path: &str) -> Result<String, String> {
 
 #[tauri::command]
 pub fn write_file(path: &str, content: &str) -> Result<(), String> {
-    fs::write(path, trim_trailing_whitespace(content)).map_err(|e| e.to_string())
+    fs::write(path, for_disk(path, content).as_ref()).map_err(|e| e.to_string())
+}
+
+/// `content` as it should be written to `path`: trailing whitespace trimmed,
+/// unless the file's format gives it meaning.
+fn for_disk<'a>(path: &str, content: &'a str) -> Cow<'a, str> {
+    if Format::from_path(path).keeps_trailing_whitespace() {
+        Cow::Borrowed(content)
+    } else {
+        Cow::Owned(trim_trailing_whitespace(content))
+    }
 }
 
 fn mtime_ms(meta: &std::fs::Metadata) -> Result<u64, String> {
@@ -176,7 +194,7 @@ pub fn read_file_with_mtime(path: &str) -> Result<(String, u64), String> {
 
 #[tauri::command]
 pub fn write_file_with_mtime(path: &str, content: &str) -> Result<u64, String> {
-    fs::write(path, trim_trailing_whitespace(content)).map_err(|e| e.to_string())?;
+    fs::write(path, for_disk(path, content).as_ref()).map_err(|e| e.to_string())?;
     let meta = fs::metadata(path).map_err(|e| e.to_string())?;
     mtime_ms(&meta)
 }
@@ -321,8 +339,15 @@ pub fn get_current_file(window: tauri::Window, state: State<AppState>) -> Option
 }
 
 #[tauri::command]
-pub fn export_html(markdown_text: &str, styled: bool, theme: &str, custom_css: &str) -> String {
-    markdown_core::export_html(markdown_text, styled, theme, custom_css)
+pub fn export_html(
+    markdown_text: &str,
+    styled: bool,
+    theme: &str,
+    custom_css: &str,
+    format: Option<String>,
+) -> String {
+    let format = named_format(format);
+    markdown_core::export_html_as(markdown_text, format, styled, theme, custom_css)
 }
 
 /// Save image bytes to an `images/` directory next to the current markdown file.
@@ -392,6 +417,47 @@ pub fn save_image(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn render_document_follows_the_named_format() {
+        let (html, _) = render_document("MARA\nHello.", Some("fountain".to_string()));
+        assert!(html.contains("fountain-character"), "{html}");
+        let (html, _) = render_document("# Hi", None);
+        assert!(html.contains("<h1"), "{html}");
+    }
+
+    #[test]
+    fn export_follows_the_named_format() {
+        let fountain = Some("fountain".to_string());
+        let html = export_html("MARA\nHello.", false, "github", "", fountain);
+        assert!(html.contains("fountain-character"), "{html}");
+        let html = export_html("# Hi", false, "github", "", None);
+        assert!(html.contains("<h1"), "{html}");
+    }
+
+    #[test]
+    fn saving_markdown_trims_trailing_whitespace() {
+        let d = tmp_dir("trim-md");
+        let f = d.join("note.md");
+        write_file(f.to_str().unwrap(), "one  \ntwo\t\n").unwrap();
+        assert_eq!(fs::read_to_string(&f).unwrap(), "one\ntwo\n");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn saving_fountain_keeps_the_two_space_lines_it_relies_on() {
+        let d = tmp_dir("keep-fountain");
+        let script = "DEALER\nTen.\n  \nFour.\n";
+
+        let f = d.join("scene.fountain");
+        write_file(f.to_str().unwrap(), script).unwrap();
+        assert_eq!(fs::read_to_string(&f).unwrap(), script);
+
+        let g = d.join("scene2.FOUNTAIN");
+        write_file_with_mtime(g.to_str().unwrap(), script).unwrap();
+        assert_eq!(fs::read_to_string(&g).unwrap(), script);
+        let _ = fs::remove_dir_all(&d);
+    }
 
     fn tmp_dir(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("mtc-same-file-{name}-{}", std::process::id()));
