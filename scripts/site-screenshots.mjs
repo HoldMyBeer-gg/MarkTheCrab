@@ -214,7 +214,7 @@ for (const [name, file] of [
     .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: #f46623; border-top: 4px solid #1a1410; }
   </style></head><body>
     <div class="mark">${mark}</div>
-    <div><h1>MarkTheCrab</h1><p>A free Markdown and screenplay editor that renders what you wrote.</p></div>
+    <div><h1>MarkTheCrab</h1><p>A free Markdown editor with live preview, math and diagrams.</p></div>
     <div class="bar"></div>
   </body></html>`);
   await page.evaluate(() => document.fonts.ready);
