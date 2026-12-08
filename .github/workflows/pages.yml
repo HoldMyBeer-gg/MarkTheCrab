@@ -1,4 +1,4 @@
-name: Deploy demo to GitHub Pages
+name: Deploy site to GitHub Pages
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build WASM demo
+    name: Build site and editor
     runs-on: ubuntu-latest
 
     steps:
@@ -54,10 +54,12 @@ jobs:
       - name: Build demo (WASM + esbuild)
         run: pnpm run build:demo
 
+      # The website sits at the root; the editor itself is served under app/.
       - name: Stage site
         run: |
-          mkdir -p _site
-          cp -R src/index.html src/styles src/assets src/themes src/vendor src/dist src/fonts src/mascot-expressions.js _site/
+          node scripts/build-site.mjs _site
+          mkdir -p _site/app
+          cp -R src/index.html src/styles src/assets src/themes src/vendor src/dist src/fonts src/mascot-expressions.js _site/app/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

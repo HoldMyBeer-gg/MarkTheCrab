@@ -187,3 +187,12 @@ describe("site facts", () => {
     }
   });
 });
+
+describe("pages workflow", () => {
+  const workflow = readFileSync(join(root, ".github", "workflows", "pages.yml"), "utf8");
+
+  it("builds the site and stages the editor under app/", () => {
+    expect(workflow).toMatch(/node scripts\/build-site\.mjs _site/);
+    expect(workflow).toMatch(/_site\/app/);
+  });
+});
