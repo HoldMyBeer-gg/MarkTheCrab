@@ -60,3 +60,20 @@ pub fn credits() -> String {
     }
     out
 }
+
+#[cfg(test)]
+mod tests {
+    use super::credits;
+
+    #[test]
+    fn credits_report_the_app_version() {
+        let conf = include_str!("../../../src-tauri/tauri.conf.json");
+        let re = regex_lite::Regex::new(r#""version"\s*:\s*"([^"]+)""#).unwrap();
+        let app_version = &re.captures(conf).expect("version in tauri.conf.json")[1];
+        let expected = format!("Version {app_version}\n");
+        assert!(
+            credits().contains(&expected),
+            "credits should show app version {app_version}"
+        );
+    }
+}
