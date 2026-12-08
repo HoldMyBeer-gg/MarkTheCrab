@@ -7,7 +7,7 @@ import { join } from "node:path";
 const root = join(import.meta.dirname, "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 
-const RELEASE = "0.3.3";
+const RELEASE = "0.4.0";
 
 describe("release version", () => {
   it("is the same everywhere a build reads it", () => {

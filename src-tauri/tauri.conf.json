@@ -1,6 +1,6 @@
 {
   "productName": "MarkTheCrab",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "identifier": "gg.holdmybeer.markthecrab",
   "build": {
     "beforeDevCommand": "npm run build",
