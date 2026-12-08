@@ -13,6 +13,13 @@ the whole suite from this page alone; nothing depends on earlier context.
 Every user-facing feature or fix adds or updates the script for its flow in
 the same commit. A run is the existing suite plus that delta.
 
+## In CI
+
+`.github/workflows/smoke.yml` builds the app on a Windows runner and runs the
+scripts that send no input (`fountain`, `accessibility`,
+`accessibility-settings`) on every pull request. The rest need a desktop
+whose keyboard and mouse they can take over, so they are run by hand.
+
 ## Running
 
 The scripts run with BAM, bad-ass-mcp's script runner. From this repo, on any

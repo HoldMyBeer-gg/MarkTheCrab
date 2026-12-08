@@ -1,0 +1,77 @@
+name: Smoke
+
+# Runs the smoke scripts that send no input against a real build of the
+# desktop app. They launch it and read the accessibility tree.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Smoke (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the app
+        run: pnpm tauri build --no-bundle
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run smoke scripts
+        env:
+          BAM: bad-ass-mcp[windows] @ git+https://github.com/HoldMyBeer-gg/bad-ass-mcp@35160d9968a518f7a567b65f38b6ed766f079c18
+        run: |
+          app="$(cygpath -m "$PWD/target/release/markthecrab.exe")"
+          APP="$app" node -e 'console.log(JSON.stringify({ window: "MarkTheCrab", app: { windows: process.env.APP }, ready: { name: "Insert emoji" }, launch_timeout: 60 }))' > bam.json
+          cat bam.json
+          rc=0
+          for script in smoke/fountain.json smoke/accessibility.json smoke/accessibility-settings.json; do
+            # A fresh settings folder per script. One recent file keeps the
+            # first-run welcome from covering the window.
+            rm -rf "$RUNNER_TEMP/config" && mkdir -p "$RUNNER_TEMP/config"
+            echo "recent_files = ['C:/smoke-seed/seed.md']" >"$RUNNER_TEMP/config/settings.toml"
+            export MARKTHECRAB_CONFIG_DIR="$(cygpath -w "$RUNNER_TEMP/config")"
+            uvx --from "$BAM" bad-ass-mcp run "$script" --config bam.json --results bam-results --commit "${GITHUB_SHA::7}" || rc=1
+          done
+          exit $rc
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-windows
+          path: bam-results
