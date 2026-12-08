@@ -1,0 +1,139 @@
+{
+  "name": "accessibility-settings",
+  "covers": "With Settings open, its three dropdowns and seven switches are in the accessibility tree by name, and the window behind the dialog is not: a screen reader stays inside the dialog.",
+  "platforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "verified": {
+    "windows": "2026-12-08"
+  },
+  "setup": [],
+  "launch": [],
+  "phases": [
+    {
+      "note": "Opens Settings so its controls are in the tree. A UIA invoke, no keyboard or mouse input.",
+      "learn": {
+        "settings": {
+          "name": "Settings",
+          "role": {
+            "windows": "button"
+          }
+        }
+      },
+      "steps": [
+        {
+          "action": "click",
+          "target": "settings"
+        },
+        {
+          "action": "wait_for_element",
+          "window_id": "$WINDOW",
+          "name": "Mascot animations",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "present": {
+        "name": "Theme",
+        "role": {
+          "windows": "combobox"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Preview font",
+        "role": {
+          "windows": "combobox"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Editor font",
+        "role": {
+          "windows": "combobox"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Word wrap",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      },
+      "note": "A switch: a button with an on or off state."
+    },
+    {
+      "present": {
+        "name": "Line numbers",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Show toolbar",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Spell check",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Emoji shortcodes",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Show mascot",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Mascot animations",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "absent": {
+        "name": "New file"
+      },
+      "note": "The toolbar behind the open dialog is out of the tree, so a screen reader cannot wander into it."
+    }
+  ],
+  "notes": "Settings is opened with an accessibility invoke, not keyboard or mouse input. Not covered: what is spoken when a switch changes."
+}
