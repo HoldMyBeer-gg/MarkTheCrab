@@ -5,6 +5,8 @@
 
 A cross-platform markdown editor built on [Tauri](https://v2.tauri.app/) + Rust + [CodeMirror 6](https://codemirror.net/). Meet Mark: he sweats when your mermaid syntax breaks, bounces when you tap him, and celebrates when you save.
 
+**[markthecrab.holdmybeer.gg](https://markthecrab.holdmybeer.gg)** has screenshots of every feature and a version that runs in your browser.
+
 ## Features
 
 - **Live preview that renders what you wrote.** [pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) on the Rust side, CodeMirror on the editor side, 150 ms debounce, source-map-based scroll sync instead of a ratio.

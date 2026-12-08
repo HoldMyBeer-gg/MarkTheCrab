@@ -1,0 +1,78 @@
+{
+  "app-tour": {
+    "width": 1280,
+    "height": 800
+  },
+  "app-markdown": {
+    "width": 1280,
+    "height": 800
+  },
+  "app-math": {
+    "width": 1280,
+    "height": 800
+  },
+  "app-diagrams": {
+    "width": 1280,
+    "height": 800
+  },
+  "app-styled": {
+    "width": 1280,
+    "height": 800
+  },
+  "app-fountain": {
+    "width": 1280,
+    "height": 800
+  },
+  "fountain-page": {
+    "width": 638,
+    "height": 696
+  },
+  "app-opendyslexic": {
+    "width": 1280,
+    "height": 800
+  },
+  "theme-github": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-dark": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-foghorn": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-handwriting": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-markdown": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-metro-vibes": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-metro-vibes-dark": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-modern": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-solarized-dark": {
+    "width": 558,
+    "height": 656
+  },
+  "theme-solarized-light": {
+    "width": 558,
+    "height": 656
+  },
+  "app-settings": {
+    "width": 1280,
+    "height": 800
+  }
+}

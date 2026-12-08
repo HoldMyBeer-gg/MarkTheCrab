@@ -12,6 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "build:demo": "npm run build:wasm && npm run build:web",
+    "build:site": "node scripts/build-site.mjs _site",
+    "site:screenshots": "node scripts/site-screenshots.mjs",
     "dev": "node scripts/build-mascot.mjs && esbuild src/app.js --bundle --outdir=src/dist --format=esm --splitting --watch --sourcemap --external:./wasm/pkg/* --external:@upsetjs/venn.js --loader:.aff=text --loader:.dic=text",
     "tauri": "tauri"
   },

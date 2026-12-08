@@ -37,6 +37,9 @@ temp/
 
 .python-version
 
+# Website build output (scripts/build-site.mjs)
+_site/
+
 # Playwright
 test-results/
 playwright-report/
