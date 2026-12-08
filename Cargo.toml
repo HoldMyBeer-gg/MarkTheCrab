@@ -7,7 +7,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.3.3"
+version = "0.4.0"
 
 # Aggressive size-optimised profile for the WASM bundle. Invoke with
 # `wasm-pack build --profiling` or `cargo build --profile wasm-release`.
