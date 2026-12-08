@@ -4,7 +4,9 @@ name: Smoke
 # desktop app. They launch it and read the accessibility tree.
 on:
   push:
-    branches: [smoke-ci]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
