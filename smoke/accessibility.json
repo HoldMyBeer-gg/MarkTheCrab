@@ -1,0 +1,290 @@
+{
+  "name": "accessibility",
+  "covers": "Every control a screen reader needs in the main window is in the accessibility tree under its own name and as the right kind of control: the toolbar buttons, the two panes and the document tabs.",
+  "platforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "verified": {
+    "windows": "2026-12-08"
+  },
+  "setup": [
+    {
+      "shell": "printf '# Notes\n\nA line.\n' > \"$SMOKE/notes.md\""
+    }
+  ],
+  "launch": [
+    "notes.md"
+  ],
+  "phases": [],
+  "checks": [
+    {
+      "present": {
+        "name": "New file",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Open file",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Save",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Print or export PDF",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Bold",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Italic",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Strikethrough",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Heading 1",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Heading 2",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Heading 3",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert link",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert image",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert table",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert horizontal rule",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert code block",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert emoji",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert unordered list",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert ordered list",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert checklist",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Insert blockquote",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Toggle preview",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Toggle layout",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Settings",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "About and credits",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "New tab",
+        "role": {
+          "windows": "button"
+        },
+        "count": 1
+      }
+    },
+    {
+      "present": {
+        "name": "Toolbar"
+      }
+    },
+    {
+      "present": {
+        "name": "Editor"
+      }
+    },
+    {
+      "present": {
+        "name": "Markdown preview"
+      }
+    },
+    {
+      "present": {
+        "name": "Open documents"
+      }
+    },
+    {
+      "present": {
+        "name": "Document status"
+      }
+    },
+    {
+      "present": {
+        "name": "Resize editor and preview"
+      }
+    },
+    {
+      "present": {
+        "name": "Recent files"
+      }
+    },
+    {
+      "present": {
+        "name": "notes.md"
+      },
+      "note": "The open document's tab carries the file name."
+    }
+  ],
+  "notes": "No input is sent: the script launches the app on a file and reads the tree. This is the tree a screen reader reads, so a control missing here is a control it cannot announce. Not covered: reading order, focus order, colour contrast. Settings has its own script, accessibility-settings. Windows roles are given because a bare name would also match a text label; add the macOS and Linux roles on those platforms' first runs."
+}

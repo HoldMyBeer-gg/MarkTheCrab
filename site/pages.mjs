@@ -582,7 +582,8 @@ ${shot("app-opendyslexic", "MarkTheCrab with the OpenDyslexic typeface in both t
 
 <h2>Keyboard and screen readers</h2>
 <p>Every formatting action has a keyboard shortcut, listed on the <a href="${r}markdown-editor/">Markdown editor page</a>. Toolbar buttons, tabs, panes and dialogs carry text labels and roles for assistive technology, and switches in Settings report whether they are on or off.</p>
-<p>MarkTheCrab has not been through a formal accessibility audit. If something does not work with your screen reader or your setup, please <a href="${ctx.site.repo}/issues">open an issue</a>. Reports like that get fixed.</p>
+<p>On Windows, an automated check reads the system accessibility tree, the one screen readers use, and confirms that every toolbar button, both panes, the document tabs and every control in Settings is there under its own name. While Settings is open, the window behind it is out of the tree, so a screen reader stays in the dialog.</p>
+<p>That check does not cover focus order or colour contrast, and MarkTheCrab has not had a formal audit. If something does not work with your screen reader, please <a href="${ctx.site.repo}/issues">open an issue</a>.</p>
 
 <h2>Related</h2>
 <ul>
