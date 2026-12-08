@@ -6,6 +6,9 @@ members = [
     "src-tauri",
 ]
 
+[workspace.package]
+version = "0.3.3"
+
 # Aggressive size-optimised profile for the WASM bundle. Invoke with
 # `wasm-pack build --profiling` or `cargo build --profile wasm-release`.
 [profile.wasm-release]
