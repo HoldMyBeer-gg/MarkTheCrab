@@ -23,7 +23,7 @@ const downloadButtons = ({ r }) => `<p class="actions">
 </p>`;
 
 const closing = (ctx, line) => `<section class="closing">
-<h2>Give Mark a file</h2>
+<h2>Get MarkTheCrab</h2>
 <p>${line}</p>
 ${downloadButtons(ctx)}
 </section>`;
@@ -66,16 +66,16 @@ export const PAGES = [
     title: "MarkTheCrab: free Markdown editor with live preview",
     description:
       "A free, open source Markdown editor for Windows, macOS and Linux with live preview, LaTeX math, Mermaid diagrams, Fountain screenplays and PDF export.",
-    h1: "A Markdown editor that renders what you wrote",
+    h1: "A free Markdown editor with live preview",
     faq: HOME_FAQ,
     body: (ctx) => {
       const { r, shot, version } = ctx;
       const source = [
-        "# A Markdown editor that renders what you wrote",
+        "# A free Markdown editor with live preview",
         "",
-        "Free and open source for **Windows**, **macOS**",
-        "and **Linux**. Math, diagrams and screenplays",
-        "are built in.",
+        "For **Windows**, **macOS** and **Linux**.",
+        "LaTeX math, Mermaid diagrams, themes and",
+        "PDF export are built in. Open source.",
         "",
         "[Download](download/)",
         "[Try it in your browser](app/)",
@@ -91,8 +91,8 @@ export const PAGES = [
 </button>
 </div>
 <div class="split-result">
-<h1>A Markdown editor that renders what you wrote</h1>
-<p class="lede">Free and open source for <strong>Windows</strong>, <strong>macOS</strong> and <strong>Linux</strong>. Math, diagrams and screenplays are built in.</p>
+<h1>A free Markdown editor with live preview</h1>
+<p class="lede">For <strong>Windows</strong>, <strong>macOS</strong> and <strong>Linux</strong>. LaTeX math, Mermaid diagrams, themes and PDF export are built in. Open source.</p>
 ${downloadButtons(ctx)}
 <p class="fine">Version ${version}. No account, no subscription.</p>
 </div>
@@ -103,14 +103,14 @@ ${downloadButtons(ctx)}
 ${shot("app-tour", "The MarkTheCrab window: Markdown source on the left, and on the right the rendered checklist, equation and flowchart", {
   eager: true,
   caption:
-    "A real window, not a mock-up. The left pane is what was typed; the right pane is what MarkTheCrab made of it.",
+    "Markdown on the left, the rendered page on the right.",
 })}
 </section>
 
 <section class="row">
 <div class="row-text">
-<h2>Type on the left, read on the right</h2>
-<p>The preview follows you as you type. Scroll the source and the rendered page moves to the same paragraph, because the two panes are matched line for line and not by a rough percentage.</p>
+<h2>Live preview with synced scrolling</h2>
+<p>The preview updates as you type. Scroll either pane and the other moves to the same paragraph, matched by source line, so long documents with images and code blocks stay lined up.</p>
 <p>Checklists, footnotes, tables, highlights, a table of contents and syntax-coloured code blocks all work without plugins.</p>
 <p><a href="${r}markdown-editor/">What the Markdown editor does</a></p>
 </div>
@@ -119,36 +119,26 @@ ${shot("app-markdown", "A release checklist in MarkTheCrab with a table of conte
 
 <section class="row row-flip">
 <div class="row-text">
-<h2>Screenplays, in the same window</h2>
-<p>Save a file as <code>.fountain</code> and the preview becomes a screenplay page: 12 point Courier, standard margins, character cues and dialogue where a reader expects them. Dual dialogue, title pages and transitions are handled.</p>
-<p>You write plain text. Mark does the formatting.</p>
-<p><a href="${r}fountain-screenplay-editor/">How Fountain screenplays work</a></p>
-</div>
-${shot("fountain-page", "A formatted screenplay page with scene headings, dialogue, a parenthetical and two characters speaking at once")}
-</section>
-
-<section class="row">
-<div class="row-text">
-<h2>Equations that look like equations</h2>
-<p>Write LaTeX between dollar signs and it is typeset with KaTeX as you go. Long documents stay quick, because an equation is only drawn when it scrolls into view.</p>
+<h2>LaTeX math</h2>
+<p>Write LaTeX between dollar signs and KaTeX typesets it in the preview. Equations are drawn as they scroll into view, so notes with thousands of them still open fast.</p>
 <p><a href="${r}latex-math-markdown/">Writing math in Markdown</a></p>
 </div>
 ${shot("app-math", "The heat equation and its series solution typeset in the preview beside their LaTeX source")}
 </section>
 
-<section class="row row-flip">
+<section class="row">
 <div class="row-text">
-<h2>Diagrams from a few lines of text</h2>
-<p>A fenced block marked <code>mermaid</code> becomes a flowchart, a sequence diagram or a Gantt chart. Diagrams pick up the colours of the preview theme, and when the syntax is wrong Mark lets you know.</p>
+<h2>Mermaid diagrams</h2>
+<p>A fenced block marked <code>mermaid</code> becomes a flowchart, a sequence diagram or a Gantt chart. Diagrams use the colours of the preview theme. A syntax error shows the parser message in place of the drawing.</p>
 <p><a href="${r}mermaid-diagrams/">Drawing diagrams with Mermaid</a></p>
 </div>
 ${shot("app-diagrams", "A sequence diagram and a Gantt chart drawn in the preview from Mermaid text")}
 </section>
 
-<section class="row">
+<section class="row row-flip">
 <div class="row-text">
-<h2>Ten looks, or your own</h2>
-<p>Pick a preview theme, change the font, or write CSS that applies to the preview alone. A document can even carry its own <code>&lt;style&gt;</code> block, so its look travels with the file.</p>
+<h2>Ten themes and custom CSS</h2>
+<p>Pick a preview theme, change the font, or add your own CSS for the preview. A document can also start with a <code>&lt;style&gt;</code> block that applies to that file only.</p>
 <p><a href="${r}themes/">See all ten themes</a></p>
 </div>
 <div class="swatches">
@@ -158,23 +148,31 @@ ${["handwriting", "solarized-dark", "metro-vibes", "foghorn"]
 </div>
 </section>
 
-<section class="prose">
-<h2>What you will not find</h2>
-<ul class="plain">
-<li><strong>An account.</strong> Nothing to sign up for and nothing to log in to.</li>
-<li><strong>A subscription.</strong> MarkTheCrab is free and MIT licensed. The source is on GitHub.</li>
-<li><strong>A cloud.</strong> Your documents are plain text files in folders you choose. They open in any other editor.</li>
-<li><strong>A heavy install.</strong> The Windows installer is under 10 MB. The app is built with Rust and Tauri and uses the web view your system already has.</li>
-</ul>
-<p>It also reads well for more people: the OpenDyslexic typeface is bundled for both panes. <a href="${r}accessibility/">Reading comfort and accessibility</a></p>
+<section class="row row-flip">
+<div class="row-text">
+<h2>Screenplays too</h2>
+<p>Save a file as <code>.fountain</code> and the preview becomes a screenplay page in 12 point Courier with standard margins. Dual dialogue, title pages and transitions are supported.</p>
+<p><a href="${r}fountain-screenplay-editor/">How Fountain screenplays work</a></p>
+</div>
+${shot("fountain-page", "A formatted screenplay page with scene headings, dialogue, a parenthetical and two characters speaking at once")}
 </section>
 
 <section class="prose">
-<h2>Questions people ask</h2>
+<h2>Free, local and small</h2>
+<ul class="plain">
+<li><strong>Free.</strong> MIT licensed, with the source on GitHub. No account and no subscription.</li>
+<li><strong>Local.</strong> Your documents are plain text files in folders you choose. It works offline.</li>
+<li><strong>Small.</strong> The Windows installer is under 10 MB. The app is built with Rust and Tauri and uses the web view your system already has.</li>
+<li><strong>Readable.</strong> The OpenDyslexic typeface is bundled for both panes. <a href="${r}accessibility/">Fonts and accessibility</a></li>
+</ul>
+</section>
+
+<section class="prose">
+<h2>Questions</h2>
 ${faqList(HOME_FAQ)}
 </section>
 
-${closing(ctx, "It takes under a minute to install, and the browser version takes no time at all.")}`;
+${closing(ctx, "Install it, or open the browser version with nothing to install.")}`;
     },
   },
 
@@ -184,13 +182,13 @@ ${closing(ctx, "It takes under a minute to install, and the browser version take
     title: "Markdown editor with live preview and scroll sync | MarkTheCrab",
     description:
       "Write Markdown with a live side-by-side preview, synced scrolling, tabs, checklists, footnotes, highlights, a table of contents and PDF export. Free.",
-    h1: "A Markdown editor with a preview that keeps up",
+    h1: "Markdown editor with live preview and synced scrolling",
     card: "og.png",
     body: (ctx) => {
       const { r, shot, pair } = ctx;
       return `<article class="prose">
-<h1>A Markdown editor with a preview that keeps up</h1>
-<p class="lede">MarkTheCrab puts your Markdown on the left and the finished page on the right. The page is redrawn a moment after you stop typing, and the two panes scroll together.</p>
+<h1>Markdown editor with live preview and synced scrolling</h1>
+<p class="lede">Markdown on the left, the rendered page on the right. The preview updates a moment after you stop typing, and the two panes scroll together.</p>
 </article>
 
 <section class="wide">
@@ -198,11 +196,11 @@ ${shot("app-markdown", "MarkTheCrab editing a release checklist: source on the l
 </section>
 
 <article class="prose">
-<h2>Scrolling that stays in step</h2>
+<h2>Synced scrolling</h2>
 <p>Most side-by-side editors line the two panes up by percentage: halfway down the source means halfway down the preview. That drifts as soon as a document has a tall image or a long code block. MarkTheCrab records which source line produced each block of the preview, so the paragraph you are editing is the paragraph you see.</p>
 
-<h2>More than the basics</h2>
-<p>Headings, lists, links, images, tables and fenced code are all here, and code blocks are coloured by language. On top of standard Markdown you get a few things writers reach for often.</p>
+<h2>Beyond standard Markdown</h2>
+<p>Headings, lists, links, images, tables and fenced code all work, and code blocks are coloured by language. These extras are also supported.</p>
 
 <h3>Highlight</h3>
 ${pair("The parser is ==twice as fast== now.", "<p>The parser is <mark>twice as fast</mark> now.</p>")}
@@ -229,10 +227,10 @@ ${pair("[TOC]", '<ul class="toc"><li>What changed</li><li>Before you tag</li><li
 ${pair("Shipped it :tada:", "<p>Shipped it 🎉</p>")}
 <p>Shortcodes turn into emoji as you type, and there is a searchable picker on the toolbar. Both can be switched off.</p>
 
-<h2>Several documents at once</h2>
+<h2>Tabs</h2>
 <p>Each file opens in its own tab. A dot on the tab marks unsaved changes, <kbd>Ctrl</kbd>+<kbd>T</kbd> opens a new one and <kbd>Ctrl</kbd>+<kbd>Tab</kbd> moves between them. The status bar shows the cursor position and a running word and character count.</p>
 
-<h2>Careful with your files</h2>
+<h2>Saving and files</h2>
 <ul>
 <li>Closing the window with unsaved work asks first.</li>
 <li>If a file changed on disk since you opened it, saving warns you before anything is overwritten.</li>
@@ -267,7 +265,239 @@ ${pair("Shipped it :tada:", "<p>Shipped it 🎉</p>")}
 </ul>
 </article>
 
-${closing(ctx, "Open a Markdown file you already have and see how it reads.")}`;
+${closing(ctx, "Open a Markdown file you already have and try it.")}`;
+    },
+  },
+
+  {
+    slug: "latex-math-markdown",
+    nav: "Math",
+    title: "Markdown editor with LaTeX math (KaTeX) | MarkTheCrab",
+    description:
+      "Write LaTeX equations in Markdown and see them typeset live with KaTeX. Inline and display math, fast on long documents, exported to PDF. Free.",
+    h1: "LaTeX math in Markdown with a live preview",
+    body: (ctx) => {
+      const { r, shot, pair } = ctx;
+      return `<article class="prose">
+<h1>LaTeX math in Markdown with a live preview</h1>
+<p class="lede">Put LaTeX between dollar signs and MarkTheCrab typesets it with KaTeX in the preview as you type. Useful for lecture notes, lab reports and problem sets.</p>
+</article>
+
+<section class="wide">
+${shot("app-math", "MarkTheCrab showing the heat equation, a Fourier series and an inverse matrix typeset beside their LaTeX source", { eager: true })}
+</section>
+
+<article class="prose">
+<h2>Inline and display math</h2>
+<p>One dollar sign on each side keeps an expression in the sentence. Two put it on its own line, centred.</p>
+${pair("The first mode decays at rate $\\alpha\\pi^2/L^2$.", "<p>The first mode decays at rate <i>απ</i><sup>2</sup>/<i>L</i><sup>2</sup>.</p>")}
+${pair(
+  "$$\n\\frac{\\partial u}{\\partial t} = \\alpha \\, \\frac{\\partial^2 u}{\\partial x^2}\n$$",
+  '<p class="eq">∂<i>u</i>/∂<i>t</i> = <i>α</i> ∂<sup>2</sup><i>u</i>/∂<i>x</i><sup>2</sup></p><p class="fine">Shown here in plain text. In the app it is typeset as in the screenshot above.</p>',
+)}
+
+<h2>Supported delimiters</h2>
+<table class="keys">
+<thead><tr><th scope="col">You write</th><th scope="col">You get</th></tr></thead>
+<tbody>
+<tr><td><code>$x^2$</code></td><td>Inline math</td></tr>
+<tr><td><code>\\(x^2\\)</code></td><td>Inline math</td></tr>
+<tr><td><code>$$ ... $$</code></td><td>Display math</td></tr>
+<tr><td><code>\\[ ... \\]</code></td><td>Display math</td></tr>
+<tr><td>A fenced block marked <code>math</code> or <code>katex</code></td><td>Display math, handy for long derivations</td></tr>
+</tbody>
+</table>
+<p>Notes pasted from tools that use any of these conventions work without changes.</p>
+
+<h2>Long documents</h2>
+<p>An equation is typeset when it scrolls into view, not all at once when the file opens. A set of notes with thousands of equations opens quickly and stays responsive while you type at the top of it.</p>
+
+<h2>Errors</h2>
+<p>The KaTeX error appears in place of that one equation, next to Mark the crab. The rest of the document renders as usual.</p>
+
+<h2>What KaTeX covers</h2>
+<p>KaTeX handles the LaTeX most people write: fractions, roots, sums and integrals, Greek letters, matrices, aligned equations, cases and the usual symbols. It is a typesetter for math and not a full LaTeX system, so packages and custom document classes are outside its reach. The <a href="https://katex.org/docs/supported.html">KaTeX support table</a> lists every command.</p>
+
+<h2>PDF export</h2>
+<p>Equations are included when you export to PDF with <kbd>Ctrl</kbd>+<kbd>P</kbd>. The preview theme sets the text, and the math uses KaTeX's own fonts.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="${r}mermaid-diagrams/">Diagrams in the same document</a></li>
+<li><a href="${r}markdown-editor/">The rest of the Markdown editor</a></li>
+<li><a href="${r}themes/">Themes for the text around your math</a></li>
+</ul>
+</article>
+
+${closing(ctx, "Paste in a page of notes and try it.")}`;
+    },
+  },
+
+  {
+    slug: "mermaid-diagrams",
+    nav: "Diagrams",
+    title: "Markdown editor with Mermaid diagrams | MarkTheCrab",
+    description:
+      "Draw flowcharts, sequence diagrams and Gantt charts in Markdown with Mermaid, rendered live beside your text and matched to your theme. Free.",
+    h1: "Mermaid diagrams in Markdown with a live preview",
+    body: (ctx) => {
+      const { r, shot, pair } = ctx;
+      return `<article class="prose">
+<h1>Mermaid diagrams in Markdown with a live preview</h1>
+<p class="lede">Write a diagram as a few lines of Mermaid text and MarkTheCrab draws it in the preview. The diagram stays in the document as text, so it can be edited and kept in version control.</p>
+</article>
+
+<section class="wide">
+${shot("app-diagrams", "MarkTheCrab drawing a sequence diagram and a Gantt chart from Mermaid text in the left pane", { eager: true })}
+</section>
+
+<article class="prose">
+<h2>How it works</h2>
+<p>Start a fenced code block and mark it <code>mermaid</code>. Whatever is inside is handed to Mermaid and replaced in the preview by the drawing.</p>
+${pair(
+  "```mermaid\nflowchart LR\n  A[Low tide] --> B{Pool exposed?}\n  B -- yes --> C[Count and photograph]\n  B -- no --> D[Wait for the ebb]\n```",
+  '<p>A flowchart with four boxes: <em>Low tide</em> leads to the decision <em>Pool exposed?</em>, which branches to <em>Count and photograph</em> or <em>Wait for the ebb</em>.</p><p class="fine">The drawing itself is in the screenshot on the <a href="' +
+    r +
+    '">front page</a>.</p>',
+)}
+
+<h2>Diagram types</h2>
+<ul>
+<li><strong>Flowcharts</strong> for processes and decisions.</li>
+<li><strong>Sequence diagrams</strong> for who says what to whom, and in what order.</li>
+<li><strong>Gantt charts</strong> for plans and schedules.</li>
+<li><strong>Class, state and entity diagrams</strong> for software design.</li>
+</ul>
+<p>MarkTheCrab bundles Mermaid 12, so the syntax in the <a href="https://mermaid.js.org/intro/">Mermaid documentation</a> applies as written.</p>
+
+<h2>Theme colours</h2>
+<p>A diagram takes its colours from the preview theme. Switch from a light theme to a dark one and the diagram is redrawn with light lines and labels, so it stays readable.</p>
+
+<h2>Errors</h2>
+<p>A diagram with a syntax error does not break the rest of the preview. Mark the crab appears where the drawing would be, with the parser's message beside him. Fix the line and the diagram appears.</p>
+
+<h2>Long documents</h2>
+<p>Diagrams are drawn as they scroll into view, so a design document with dozens of them still opens fast.</p>
+
+<h2>Print and PDF</h2>
+<p>Press <kbd>Ctrl</kbd>+<kbd>P</kbd> and diagrams print, or go into the PDF, with the text around them.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="${r}latex-math-markdown/">Math in the same document</a></li>
+<li><a href="${r}markdown-editor/">The rest of the Markdown editor</a></li>
+<li><a href="${r}themes/">The themes your diagrams will follow</a></li>
+</ul>
+</article>
+
+${closing(ctx, "Paste a Mermaid block into the browser version to try it.")}`;
+    },
+  },
+
+  {
+    slug: "themes",
+    nav: "Themes",
+    title: "Markdown preview themes and custom CSS | MarkTheCrab",
+    description:
+      "Ten built-in Markdown preview themes, your own CSS, and documents that carry their own styles. See every theme on the same sample page.",
+    h1: "Markdown preview themes and custom CSS",
+    body: (ctx) => {
+      const { r, shot } = ctx;
+      return `<article class="prose">
+<h1>Markdown preview themes and custom CSS</h1>
+<p class="lede">A theme sets the typeface, colours, spacing and code blocks of the rendered page. Below is the same document in all ten. Themes apply to the preview and the exported PDF, not to the editor's buttons and menus.</p>
+</article>
+
+<section class="gallery">
+${THEMES.map(
+  ([id, name, note]) =>
+    `<div class="gallery-item">${shot(`theme-${id}`, `A sample page about tide pools in the ${name} theme`)}<h2>${name}</h2><p>${note}</p></div>`,
+).join("\n")}
+</section>
+
+<article class="prose">
+<h2>Changing the theme</h2>
+<p>Open Settings with the gear on the toolbar and pick a theme from the list. The preview changes at once, and the choice is remembered. Diagrams are redrawn to match, and code blocks keep their syntax colours.</p>
+
+<h2>Changing the font</h2>
+<p>The preview font and the editor font are separate settings. Each can stay on its default, switch to the bundled OpenDyslexic, or use any font installed on your computer. The desktop app lists your fonts with a preview line; search for one by name and choose it.</p>
+
+<h2>Your own CSS</h2>
+<p>Settings has a Custom CSS editor. Rules you write there apply to the preview and nothing else, on top of whichever theme is active. For example:</p>
+<pre><code>h1 { color: crimson; }
+blockquote { border-left: 4px solid #888; }</code></pre>
+
+<h2>Styles inside a document</h2>
+<p>A Markdown file can open with a <code>&lt;style&gt;</code> block. MarkTheCrab applies it to that document's preview only, so the styling goes wherever the file goes.</p>
+</article>
+
+<section class="wide">
+${shot("app-styled", "A harbour notice whose own style block gives it small-caps headings and an amber note box in the preview")}
+</section>
+
+<article class="prose">
+<h2>Related</h2>
+<ul>
+<li><a href="${r}accessibility/">OpenDyslexic and other reading comfort settings</a></li>
+<li><a href="${r}markdown-editor/">The Markdown editor</a></li>
+<li><a href="${r}mermaid-diagrams/">Diagrams that follow the theme</a></li>
+</ul>
+</article>
+
+${closing(ctx, "Every theme is in the browser version too, under Settings.")}`;
+    },
+  },
+
+  {
+    slug: "accessibility",
+    nav: "Accessibility",
+    title: "Dyslexia-friendly Markdown editor with OpenDyslexic | MarkTheCrab",
+    description:
+      "MarkTheCrab bundles the OpenDyslexic typeface for both editor and preview, with adjustable fonts, themes, spell check and labelled controls. Free.",
+    h1: "A Markdown editor with OpenDyslexic built in",
+    body: (ctx) => {
+      const { r, shot } = ctx;
+      return `<article class="prose">
+<h1>A Markdown editor with OpenDyslexic built in</h1>
+<p class="lede">MarkTheCrab includes the OpenDyslexic typeface, so there is nothing extra to download. The editor font and the preview font are set separately.</p>
+</article>
+
+<section class="wide">
+${shot("app-opendyslexic", "MarkTheCrab with the OpenDyslexic typeface in both the editor pane and the preview pane", { eager: true })}
+</section>
+
+<article class="prose">
+<h2>OpenDyslexic</h2>
+<p>OpenDyslexic is a typeface designed with heavier bottoms on its letters, which some readers with dyslexia find easier to follow. In Settings, choose it for the preview font, the editor font or both. It works offline and in the browser version, because the font files travel with the app. OpenDyslexic is the work of Abbie Gonzalez and is included under the SIL Open Font License.</p>
+
+<h2>Other fonts</h2>
+<p>The desktop app lists every font installed on your computer, each with a sample line. The two panes are independent, so you can type in a monospace font and read in a serif.</p>
+
+<h2>Contrast and colour</h2>
+<p>The ten <a href="${r}themes/">preview themes</a> include a white-on-black theme and both Solarized palettes, which are lower in contrast. If none of them is right, a few lines of custom CSS can set your own background, text colour, line spacing and page width.</p>
+
+<h2>Fewer distractions</h2>
+<ul>
+<li>Hide the toolbar and line numbers to leave only the text.</li>
+<li>Hide the preview with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and write in a single pane.</li>
+<li>Turn off Mark's animations, or turn Mark off altogether.</li>
+<li>Turn off spell check underlines if they pull your eye.</li>
+<li>Turn word wrap on or off to suit how you read long lines.</li>
+</ul>
+
+<h2>Keyboard and screen readers</h2>
+<p>Every formatting action has a keyboard shortcut, listed on the <a href="${r}markdown-editor/">Markdown editor page</a>. Toolbar buttons, tabs, panes and dialogs carry text labels and roles for assistive technology, and switches in Settings report whether they are on or off.</p>
+<p>MarkTheCrab has not been through a formal accessibility audit. If something does not work with your screen reader or your setup, please <a href="${ctx.site.repo}/issues">open an issue</a>. Reports like that get fixed.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="${r}themes/">Themes and custom CSS</a></li>
+<li><a href="${r}fountain-screenplay-editor/">Writing screenplays in Fountain</a></li>
+<li><a href="${r}download/">Download MarkTheCrab</a></li>
+</ul>
+</article>
+
+${closing(ctx, "Open Settings and pick OpenDyslexic to try it.")}`;
     },
   },
 
@@ -277,13 +507,13 @@ ${closing(ctx, "Open a Markdown file you already have and see how it reads.")}`;
     title: "Free Fountain screenplay editor with page preview | MarkTheCrab",
     description:
       "Write screenplays in Fountain with a live, properly formatted page preview: 12pt Courier, standard margins, dual dialogue and title pages. Free and open source.",
-    h1: "A free Fountain editor that shows you the page",
+    h1: "A free Fountain screenplay editor with a page preview",
     body: (ctx) => {
       const { r, shot, pair } = ctx;
       const page = (inner) => `<div class="script">${inner}</div>`;
       return `<article class="prose">
-<h1>A free Fountain editor that shows you the page</h1>
-<p class="lede">Fountain is a way of writing a screenplay as plain text. MarkTheCrab reads it and shows the formatted page beside your typing: 12 point Courier, standard margins, every element where a reader expects it.</p>
+<h1>A free Fountain screenplay editor with a page preview</h1>
+<p class="lede">Fountain is a plain text format for screenplays. MarkTheCrab shows the formatted page next to the text as you type, in 12 point Courier with standard margins.</p>
 </article>
 
 <section class="wide">
@@ -292,8 +522,8 @@ ${shot("app-fountain", "MarkTheCrab with a Fountain script: colour-coded source 
 
 <article class="prose">
 <h2>How to start</h2>
-<p>Open a file ending in <code>.fountain</code> or <code>.spmd</code>, or save a new tab with a <code>.fountain</code> name. That tab switches to screenplay mode; your Markdown tabs are left alone. There is nothing to configure.</p>
-<p>In the editor, scene headings, character cues, parentheticals and title page lines each get their own colour, so the shape of a scene is visible before you look at the preview.</p>
+<p>Open a file ending in <code>.fountain</code> or <code>.spmd</code>, or save a new tab with a <code>.fountain</code> name. That tab switches to screenplay mode; your Markdown tabs are left alone.</p>
+<p>In the editor, scene headings, character cues, parentheticals and title page lines each get their own colour.</p>
 
 <h2>What you type and what you get</h2>
 
@@ -323,7 +553,7 @@ ${pair(
 <h3>Transitions and centred text</h3>
 ${pair("> THREE YEARS EARLIER <\n\nCUT TO:", page('<p class="s-centre">THREE YEARS EARLIER</p><p class="s-trans">CUT TO:</p>'))}
 
-<h2>Everything it understands</h2>
+<h2>Supported syntax</h2>
 <ul>
 <li>Title pages: <code>Title:</code>, <code>Credit:</code>, <code>Author:</code>, <code>Draft date:</code> and the other standard keys at the top of the file.</li>
 <li>Scene headings, with optional scene numbers.</li>
@@ -350,7 +580,7 @@ ${shot("fountain-page", "The screenplay page on its own: scene heading, action, 
 
 <article class="prose">
 <h2>Why plain text</h2>
-<p>A Fountain file is readable as it is. It can be emailed, kept in version control, compared line by line and opened in any text editor on any computer, now or in twenty years. Nothing about it depends on MarkTheCrab, which is the point: the script belongs to you.</p>
+<p>A Fountain file is readable without any special software. It can be emailed, kept in version control, compared line by line and opened in any text editor. Other Fountain apps can open the same file.</p>
 <p>The Fountain syntax is documented at <a href="https://fountain.io/syntax">fountain.io</a>.</p>
 
 <h2>Related</h2>
@@ -361,238 +591,6 @@ ${shot("fountain-page", "The screenplay page on its own: scene heading, action, 
 </article>
 
 ${closing(ctx, "Drop a .fountain file on the window, or try a scene in the browser version first.")}`;
-    },
-  },
-
-  {
-    slug: "latex-math-markdown",
-    nav: "Math",
-    title: "Markdown editor with LaTeX math (KaTeX) | MarkTheCrab",
-    description:
-      "Write LaTeX equations in Markdown and see them typeset live with KaTeX. Inline and display math, fast on long documents, exported to PDF. Free.",
-    h1: "Write LaTeX math in Markdown and watch it typeset",
-    body: (ctx) => {
-      const { r, shot, pair } = ctx;
-      return `<article class="prose">
-<h1>Write LaTeX math in Markdown and watch it typeset</h1>
-<p class="lede">Put LaTeX between dollar signs and MarkTheCrab typesets it with KaTeX in the preview, a moment after you type it. Lecture notes, lab reports and problem sets stay plain text files.</p>
-</article>
-
-<section class="wide">
-${shot("app-math", "MarkTheCrab showing the heat equation, a Fourier series and an inverse matrix typeset beside their LaTeX source", { eager: true })}
-</section>
-
-<article class="prose">
-<h2>Inline and display math</h2>
-<p>One dollar sign on each side keeps an expression in the sentence. Two put it on its own line, centred.</p>
-${pair("The first mode decays at rate $\\alpha\\pi^2/L^2$.", "<p>The first mode decays at rate <i>απ</i><sup>2</sup>/<i>L</i><sup>2</sup>.</p>")}
-${pair(
-  "$$\n\\frac{\\partial u}{\\partial t} = \\alpha \\, \\frac{\\partial^2 u}{\\partial x^2}\n$$",
-  '<p class="eq">∂<i>u</i>/∂<i>t</i> = <i>α</i> ∂<sup>2</sup><i>u</i>/∂<i>x</i><sup>2</sup></p><p class="fine">Shown here in plain text. In the app it is typeset as in the screenshot above.</p>',
-)}
-
-<h2>Every common way to mark math</h2>
-<table class="keys">
-<thead><tr><th scope="col">You write</th><th scope="col">You get</th></tr></thead>
-<tbody>
-<tr><td><code>$x^2$</code></td><td>Inline math</td></tr>
-<tr><td><code>\\(x^2\\)</code></td><td>Inline math</td></tr>
-<tr><td><code>$$ ... $$</code></td><td>Display math</td></tr>
-<tr><td><code>\\[ ... \\]</code></td><td>Display math</td></tr>
-<tr><td>A fenced block marked <code>math</code> or <code>katex</code></td><td>Display math, handy for long derivations</td></tr>
-</tbody>
-</table>
-<p>If you paste notes from somewhere that uses a different convention, they are likely to work as they are.</p>
-
-<h2>Fast on long documents</h2>
-<p>An equation is typeset when it scrolls into view, not all at once when the file opens. A set of notes with thousands of equations opens quickly and stays responsive while you type at the top of it.</p>
-
-<h2>When an equation has a typo</h2>
-<p>A broken equation does not take the page down with it. The KaTeX error appears in place of that one equation, next to a worried crab, and the rest of the document renders as usual.</p>
-
-<h2>What KaTeX covers</h2>
-<p>KaTeX handles the LaTeX most people write: fractions, roots, sums and integrals, Greek letters, matrices, aligned equations, cases and the usual symbols. It is a typesetter for math and not a full LaTeX system, so packages and custom document classes are outside its reach. The <a href="https://katex.org/docs/supported.html">KaTeX support table</a> lists every command.</p>
-
-<h2>Math alongside everything else</h2>
-<p>Equations sit in the same document as your prose, code and diagrams, and they come along when you export to PDF with <kbd>Ctrl</kbd>+<kbd>P</kbd>. The preview theme sets the text; the math is drawn in KaTeX's own fonts so it looks the way a textbook does.</p>
-
-<h2>Related</h2>
-<ul>
-<li><a href="${r}mermaid-diagrams/">Diagrams in the same document</a></li>
-<li><a href="${r}markdown-editor/">The rest of the Markdown editor</a></li>
-<li><a href="${r}themes/">Themes for the text around your math</a></li>
-</ul>
-</article>
-
-${closing(ctx, "Paste in a page of notes and scroll through it.")}`;
-    },
-  },
-
-  {
-    slug: "mermaid-diagrams",
-    nav: "Diagrams",
-    title: "Markdown editor with Mermaid diagrams | MarkTheCrab",
-    description:
-      "Draw flowcharts, sequence diagrams and Gantt charts in Markdown with Mermaid, rendered live beside your text and matched to your theme. Free.",
-    h1: "Draw diagrams in Markdown with Mermaid",
-    body: (ctx) => {
-      const { r, shot, pair } = ctx;
-      return `<article class="prose">
-<h1>Draw diagrams in Markdown with Mermaid</h1>
-<p class="lede">Describe a diagram in a few lines of text and MarkTheCrab draws it in the preview. The diagram lives in your document as text, so it can be edited, reviewed and versioned like the words around it.</p>
-</article>
-
-<section class="wide">
-${shot("app-diagrams", "MarkTheCrab drawing a sequence diagram and a Gantt chart from Mermaid text in the left pane", { eager: true })}
-</section>
-
-<article class="prose">
-<h2>How it works</h2>
-<p>Start a fenced code block and mark it <code>mermaid</code>. Whatever is inside is handed to Mermaid and replaced in the preview by the drawing.</p>
-${pair(
-  "```mermaid\nflowchart LR\n  A[Low tide] --> B{Pool exposed?}\n  B -- yes --> C[Count and photograph]\n  B -- no --> D[Wait for the ebb]\n```",
-  '<p>A flowchart with four boxes: <em>Low tide</em> leads to the decision <em>Pool exposed?</em>, which branches to <em>Count and photograph</em> or <em>Wait for the ebb</em>.</p><p class="fine">The drawing itself is in the screenshot on the <a href="' +
-    r +
-    '">front page</a>.</p>',
-)}
-
-<h2>What you can draw</h2>
-<ul>
-<li><strong>Flowcharts</strong> for processes and decisions.</li>
-<li><strong>Sequence diagrams</strong> for who says what to whom, and in what order.</li>
-<li><strong>Gantt charts</strong> for plans and schedules.</li>
-<li><strong>Class, state and entity diagrams</strong> for software design.</li>
-</ul>
-<p>MarkTheCrab bundles Mermaid 12, so the syntax in the <a href="https://mermaid.js.org/intro/">Mermaid documentation</a> applies as written.</p>
-
-<h2>Diagrams that match the page</h2>
-<p>A diagram takes its colours from the preview theme. Switch from a light theme to a dark one and the diagram is redrawn with light lines and labels, so nothing ends up dark on dark.</p>
-
-<h2>When the syntax is wrong</h2>
-<p>A diagram with a mistake in it does not break the rest of the preview. Mark the crab turns up where the drawing would be, sweating, with the parser's message beside him. Correct the line and the diagram appears.</p>
-
-<h2>Quick on big documents</h2>
-<p>Diagrams are drawn as they scroll into view. A long design document with dozens of them opens without a pause.</p>
-
-<h2>In print and PDF</h2>
-<p>Diagrams are part of the page. Press <kbd>Ctrl</kbd>+<kbd>P</kbd> and they print, or go into the PDF, with the text around them.</p>
-
-<h2>Related</h2>
-<ul>
-<li><a href="${r}latex-math-markdown/">Math in the same document</a></li>
-<li><a href="${r}markdown-editor/">The rest of the Markdown editor</a></li>
-<li><a href="${r}themes/">The themes your diagrams will follow</a></li>
-</ul>
-</article>
-
-${closing(ctx, "Paste a Mermaid block into the browser version and see it drawn.")}`;
-    },
-  },
-
-  {
-    slug: "themes",
-    nav: "Themes",
-    title: "Markdown preview themes and custom CSS | MarkTheCrab",
-    description:
-      "Ten built-in Markdown preview themes, your own CSS, and documents that carry their own styles. See every theme on the same sample page.",
-    h1: "Ten preview themes, and room for your own",
-    body: (ctx) => {
-      const { r, shot } = ctx;
-      return `<article class="prose">
-<h1>Ten preview themes, and room for your own</h1>
-<p class="lede">A theme changes how the rendered page looks: its typeface, colours, spacing and code blocks. Here is the same document in all ten. A theme styles the preview and the PDF you export from it, never the editor's own buttons and menus.</p>
-</article>
-
-<section class="gallery">
-${THEMES.map(
-  ([id, name, note]) =>
-    `<div class="gallery-item">${shot(`theme-${id}`, `A sample page about tide pools in the ${name} theme`)}<h2>${name}</h2><p>${note}</p></div>`,
-).join("\n")}
-</section>
-
-<article class="prose">
-<h2>Changing the theme</h2>
-<p>Open Settings with the gear on the toolbar and pick a theme from the list. The preview changes at once, and the choice is remembered. Diagrams are redrawn to match, and code blocks keep their syntax colours.</p>
-
-<h2>Changing the font</h2>
-<p>The preview font and the editor font are separate settings. Each can stay on its default, switch to the bundled OpenDyslexic, or use any font installed on your computer. The desktop app lists your fonts with a preview line; search for one by name and choose it.</p>
-
-<h2>Your own CSS</h2>
-<p>Settings has a Custom CSS editor. Rules you write there apply to the preview and nothing else, on top of whichever theme is active. A few lines are enough to change a heading colour, widen the page or restyle block quotes.</p>
-<pre><code>h1 { color: crimson; }
-blockquote { border-left: 4px solid #888; }</code></pre>
-
-<h2>A document that styles itself</h2>
-<p>A Markdown file can open with a <code>&lt;style&gt;</code> block. MarkTheCrab applies it to that document's preview only, so a letterhead, a notice or a handout keeps its look wherever the file goes.</p>
-</article>
-
-<section class="wide">
-${shot("app-styled", "A harbour notice whose own style block gives it small-caps headings and an amber note box in the preview")}
-</section>
-
-<article class="prose">
-<h2>Related</h2>
-<ul>
-<li><a href="${r}accessibility/">OpenDyslexic and other reading comfort settings</a></li>
-<li><a href="${r}markdown-editor/">The Markdown editor</a></li>
-<li><a href="${r}mermaid-diagrams/">Diagrams that follow the theme</a></li>
-</ul>
-</article>
-
-${closing(ctx, "Every theme is in the browser version too. Open Settings and flip through them.")}`;
-    },
-  },
-
-  {
-    slug: "accessibility",
-    nav: "Accessibility",
-    title: "Dyslexia-friendly Markdown editor with OpenDyslexic | MarkTheCrab",
-    description:
-      "MarkTheCrab bundles the OpenDyslexic typeface for both editor and preview, with adjustable fonts, themes, spell check and labelled controls. Free.",
-    h1: "A Markdown editor with OpenDyslexic built in",
-    body: (ctx) => {
-      const { r, shot } = ctx;
-      return `<article class="prose">
-<h1>A Markdown editor with OpenDyslexic built in</h1>
-<p class="lede">Writing tools should be comfortable to read for the person using them. MarkTheCrab ships the OpenDyslexic typeface inside the app and lets you set the editor and the preview separately, so nothing needs to be downloaded or installed first.</p>
-</article>
-
-<section class="wide">
-${shot("app-opendyslexic", "MarkTheCrab with the OpenDyslexic typeface in both the editor pane and the preview pane", { eager: true })}
-</section>
-
-<article class="prose">
-<h2>OpenDyslexic, in one click</h2>
-<p>OpenDyslexic is a typeface designed with heavier bottoms on its letters, which some readers with dyslexia find easier to follow. In Settings, choose it for the preview font, the editor font or both. It works offline and in the browser version, because the font files travel with the app. OpenDyslexic is the work of Abbie Gonzalez and is included under the SIL Open Font License.</p>
-
-<h2>Or any font you prefer</h2>
-<p>If another typeface suits you better, use that. The desktop app lists every font installed on your computer, with a sample line to judge it by. The two panes are independent: a wide monospace for typing and a calm serif for reading is a common pairing.</p>
-
-<h2>Contrast and colour</h2>
-<p>The ten <a href="${r}themes/">preview themes</a> include a white-on-black theme and both Solarized palettes, which are lower in contrast. If none of them is right, a few lines of custom CSS can set your own background, text colour, line spacing and page width.</p>
-
-<h2>Fewer distractions</h2>
-<ul>
-<li>Hide the toolbar and line numbers to leave only the text.</li>
-<li>Hide the preview with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and write in a single pane.</li>
-<li>Turn off Mark's animations, or turn Mark off altogether.</li>
-<li>Turn off spell check underlines if they pull your eye.</li>
-<li>Turn word wrap on or off to suit how you read long lines.</li>
-</ul>
-
-<h2>Keyboard and screen readers</h2>
-<p>Every formatting action has a keyboard shortcut, listed on the <a href="${r}markdown-editor/">Markdown editor page</a>. Toolbar buttons, tabs, panes and dialogs carry text labels and roles for assistive technology, and switches in Settings report whether they are on or off.</p>
-<p>MarkTheCrab has not been through a formal accessibility audit. If something does not work with your screen reader or your setup, please <a href="${ctx.site.repo}/issues">open an issue</a>. Reports like that get fixed.</p>
-
-<h2>Related</h2>
-<ul>
-<li><a href="${r}themes/">Themes and custom CSS</a></li>
-<li><a href="${r}fountain-screenplay-editor/">Writing screenplays in Fountain</a></li>
-<li><a href="${r}download/">Download MarkTheCrab</a></li>
-</ul>
-</article>
-
-${closing(ctx, "Open Settings, pick OpenDyslexic, and see whether it reads better for you.")}`;
     },
   },
 

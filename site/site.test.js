@@ -120,6 +120,30 @@ describe("site links and images", () => {
   });
 });
 
+describe("page order", () => {
+  // The broadly useful features lead; screenplays are the specialist one.
+  it("lists the tabs from most to least general", () => {
+    const home = pages.find((p) => p.file === "index.html").html;
+    const nav = home.slice(home.indexOf('<nav class="tabs"'), home.indexOf("</nav>"));
+    const tabs = [...nav.matchAll(/class="tab" href="([^"]+)\/"/g)].map((m) => m[1]);
+    expect(tabs).toEqual([
+      "markdown-editor",
+      "latex-math-markdown",
+      "mermaid-diagrams",
+      "themes",
+      "accessibility",
+      "fountain-screenplay-editor",
+      "download",
+    ]);
+  });
+
+  it("shows screenplays after the Markdown features on the front page", () => {
+    const home = pages.find((p) => p.file === "index.html").html;
+    const at = (slug) => home.indexOf(`href="${slug}/"`, home.indexOf("</header>"));
+    expect(at("fountain-screenplay-editor")).toBeGreaterThan(at("themes"));
+  });
+});
+
 describe("site map and robots", () => {
   it("is addressed at its own domain", () => {
     expect(SITE_URL).toBe("https://markthecrab.holdmybeer.gg");
